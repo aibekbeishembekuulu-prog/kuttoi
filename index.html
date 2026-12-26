@@ -103,6 +103,7 @@ header {
   align-items: center;
   gap: 12px;
 }
+
 .language-switch {
   display: flex;
   align-items: center;
@@ -121,13 +122,13 @@ header {
   border-radius: 20px;
   font-size: 10px;
   font-weight: bold;
-  cursor: pointer;
 }
 
 .lang-btn.active {
   background: var(--rose);
   color: white;
 }
+
 .login {
   border: 1px solid var(--line);
   border-radius: 30px;
@@ -371,7 +372,7 @@ h2 {
   color: #927b7d;
 }
 
-/* FEATURES */
+/* FEATURES AND SERVICES */
 
 .features {
   display: grid;
@@ -409,6 +410,26 @@ h2 {
   font-size: 12px;
   line-height: 1.8;
   color: #998486;
+}
+
+#services .features {
+  grid-template-columns: repeat(2,1fr);
+  max-width: 850px;
+  margin: auto;
+}
+
+#services .feature {
+  padding: 32px;
+  box-shadow: 0 10px 35px rgba(99,71,74,.05);
+}
+
+#services .feature p {
+  min-height: 85px;
+  margin-bottom: 20px;
+}
+
+#services .primary {
+  margin-top: 5px;
 }
 
 /* TEMPLATES */
@@ -661,8 +682,13 @@ footer p {
 
   .features,
   .template-grid,
-  .steps {
+  .steps,
+  #services .features {
     grid-template-columns: 1fr;
+  }
+
+  #services .feature p {
+    min-height: auto;
   }
 
   .template-preview {
@@ -693,20 +719,18 @@ footer p {
     </nav>
 
     <div class="nav-actions">
-  <div class="language-switch">
-    <button class="lang-btn active" id="lang-ky" onclick="setLanguage('ky')">КЫР</button>
-    <button class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">РУС</button>
-  </div>
+      <div class="language-switch">
+        <button class="lang-btn active" id="lang-ky" onclick="setLanguage('ky')">КЫР</button>
+        <button class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">РУС</button>
+      </div>
 
-  <button class="login" type="button" onclick="showLogin()" data-i18n="login">
-    Кирүү
-  </button>
+      <button class="login" type="button" onclick="showLogin()">Кирүү</button>
 
-  <button class="menu" type="button" aria-label="Меню"
-    onclick="document.getElementById('navlinks').classList.toggle('mobile-open')">
-    ☰
-  </button>
-</div>
+      <button class="menu" type="button" aria-label="Меню"
+        onclick="document.getElementById('navlinks').classList.toggle('mobile-open')">
+        ☰
+      </button>
+    </div>
 
   </div>
 </header>
@@ -733,13 +757,8 @@ footer p {
         </p>
 
         <div class="cta-row">
-          <a class="primary" href="#templates">
-            Чакыруу түзүү →
-          </a>
-
-          <a class="text-link" href="#templates">
-            Шаблондорду көрүү
-          </a>
+          <a class="primary" href="#services">Чакыруу түзүү →</a>
+          <a class="text-link" href="#templates">Шаблондорду көрүү</a>
         </div>
 
         <div class="trust">
@@ -750,15 +769,11 @@ footer p {
       </div>
 
       <div class="hero-art">
-
         <div class="art-back"></div>
 
         <div class="invite-card">
           <div class="flower">❀</div>
-
-          <div class="invite-kicker">
-            СИЗДИ ТОЙГО ЧАКЫРАБЫЗ
-          </div>
+          <div class="invite-kicker">СИЗДИ ТОЙГО ЧАКЫРАБЫЗ</div>
 
           <div class="couple">
             Азамат<br>
@@ -766,20 +781,51 @@ footer p {
             Аида
           </div>
 
-          <div class="invite-date">
-            12 · 10 · 2026
-          </div>
-
+          <div class="invite-date">12 · 10 · 2026</div>
           <div class="invite-line"></div>
-
-          <div class="invite-foot">
-            БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ
-          </div>
+          <div class="invite-foot">БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ</div>
         </div>
 
-        <div class="float-note">
-          ♡ Сүйүү менен даярдалды
-        </div>
+        <div class="float-note">♡ Сүйүү менен даярдалды</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="eyebrow">KUTTOI кызматтары</div>
+        <h2>Чакырууңузду кантип даярдайбыз?</h2>
+        <p>Өзүңүзгө ыңгайлуу жолду тандаңыз.</p>
+      </div>
+
+      <div class="features">
+
+        <article class="feature">
+          <div class="feature-icon">✦</div>
+          <h3>Өзүм жасайм</h3>
+          <p>
+            Даяр шаблондордун ичинен жакканын тандап,
+            ысымдарды, датаны жана башка маалыматтарды
+            өзүңүз киргизип чакыруу түзүңүз.
+          </p>
+          <a class="primary" href="#templates">Шаблондорду көрүү →</a>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">♡</div>
+          <h3>Мага жасап бериңиз</h3>
+          <p>
+            Чакырууңузду бизге даярдатыңыз.
+            Керектүү маалыматтарды жөнөтүңүз,
+            калганын KUTTOI командасы аткарат.
+          </p>
+          <a class="primary" href="#prices">Байланышуу →</a>
+        </article>
 
       </div>
     </div>
@@ -916,9 +962,7 @@ footer p {
       </div>
 
       <div class="center">
-        <a class="primary" href="#login">
-          Бардык шаблондорду көрүү →
-        </a>
+        <a class="primary" href="#login">Бардык шаблондорду көрүү →</a>
       </div>
 
     </div>
@@ -943,28 +987,19 @@ footer p {
         <div class="step">
           <div class="step-num">01</div>
           <h3>Шаблонду тандаңыз</h3>
-          <p>
-            Каталогдон өзүңүзгө жаккан
-            чакыруу дизайнын тандаңыз.
-          </p>
+          <p>Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.</p>
         </div>
 
         <div class="step">
           <div class="step-num">02</div>
           <h3>Маалыматты толтуруңуз</h3>
-          <p>
-            Ысымдарды, датаны, даректи
-            жана сүрөттөрдү кошуңуз.
-          </p>
+          <p>Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.</p>
         </div>
 
         <div class="step">
           <div class="step-num">03</div>
           <h3>Шилтемени бөлүшүңүз</h3>
-          <p>
-            Даяр чакырууңузду WhatsApp аркылуу
-            жакындарыңызга жөнөтүңүз.
-          </p>
+          <p>Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз.</p>
         </div>
 
       </div>
@@ -976,9 +1011,7 @@ footer p {
   <section class="banner" id="prices">
     <div class="container">
 
-      <div class="eyebrow" style="color:#f0dfe0">
-        KUTTOI менен
-      </div>
+      <div class="eyebrow" style="color:#f0dfe0">KUTTOI менен</div>
 
       <h2>Өзгөчө күндү өзгөчө баштаңыз</h2>
 
@@ -987,9 +1020,7 @@ footer p {
         бүгүн жаратыңыз.
       </p>
 
-      <a class="primary" href="#templates">
-        Шаблон тандоо →
-      </a>
+      <a class="primary" href="#services">Шаблон тандоо →</a>
 
     </div>
   </section>
@@ -1007,11 +1038,11 @@ footer p {
     </div>
 
     <p>© 2026 KUTTOI · Digital Invitations</p>
-
     <p>Instagram · WhatsApp</p>
 
   </div>
 </footer>
+
 <script>
 const translations = {
   ky: {
@@ -1029,6 +1060,16 @@ const translations = {
       "Телефонго ылайык",
       "RSVP жана карта"
     ],
+
+    serviceEyebrow: "KUTTOI кызматтары",
+    serviceTitle: "Чакырууңузду кантип даярдайбыз?",
+    serviceDesc: "Өзүңүзгө ыңгайлуу жолду тандаңыз.",
+    serviceNames: ["Өзүм жасайм", "Мага жасап бериңиз"],
+    serviceTexts: [
+      "Даяр шаблондордун ичинен жакканын тандап, ысымдарды, датаны жана башка маалыматтарды өзүңүз киргизип чакыруу түзүңүз.",
+      "Чакырууңузду бизге даярдатыңыз. Керектүү маалыматтарды жөнөтүңүз, калганын KUTTOI командасы аткарат."
+    ],
+    serviceButtons: ["Шаблондорду көрүү →", "Байланышуу →"],
 
     statsNumbers: ["8+", "5 мүнөт", "1 шилтеме"],
     statsLabels: [
@@ -1056,13 +1097,7 @@ const translations = {
     templateEyebrow: "Сизге арналган коллекция",
     templateTitle: "Чакыруу шаблондору",
     templateDesc: "Ар бир стиль өзүнчө маанай тартуулайт. Өзүңүзгө жаккан үлгүнү тандаңыз.",
-
-    templateTypes: [
-      "Романтикалуу",
-      "Минимализм",
-      "Гүлдүү стиль"
-    ],
-
+    templateTypes: ["Романтикалуу", "Минимализм", "Гүлдүү стиль"],
     allTemplates: "Бардык шаблондорду көрүү →",
 
     howEyebrow: "Жөнөкөй жана ыңгайлуу",
@@ -1118,6 +1153,16 @@ const translations = {
       "RSVP и карта"
     ],
 
+    serviceEyebrow: "Услуги KUTTOI",
+    serviceTitle: "Как подготовить приглашение?",
+    serviceDesc: "Выберите удобный для вас способ.",
+    serviceNames: ["Создам самостоятельно", "Закажите у нас"],
+    serviceTexts: [
+      "Выберите понравившийся шаблон, самостоятельно добавьте имена, дату и другую информацию, чтобы создать приглашение.",
+      "Поручите создание приглашения нам. Отправьте необходимую информацию, а команда KUTTOI подготовит его для вас."
+    ],
+    serviceButtons: ["Смотреть шаблоны →", "Связаться →"],
+
     statsNumbers: ["8+", "5 минут", "1 ссылка"],
     statsLabels: [
       "Готовые шаблоны",
@@ -1144,13 +1189,7 @@ const translations = {
     templateEyebrow: "Коллекция для вас",
     templateTitle: "Шаблоны приглашений",
     templateDesc: "Каждый стиль создаёт особое настроение. Выберите понравившийся вариант.",
-
-    templateTypes: [
-      "Романтический",
-      "Минимализм",
-      "Цветочный стиль"
-    ],
-
+    templateTypes: ["Романтический", "Минимализм", "Цветочный стиль"],
     allTemplates: "Посмотреть все шаблоны →",
 
     howEyebrow: "Просто и удобно",
@@ -1214,43 +1253,48 @@ function setLanguage(lang) {
   document.querySelector(".hero h1").innerHTML = t.heroTitle;
   document.querySelector(".hero-copy").textContent = t.heroCopy;
 
-  const cta = document.querySelectorAll(".cta-row a");
+  const cta = document.querySelectorAll(".hero .cta-row a");
   cta[0].textContent = t.create;
   cta[1].textContent = t.viewTemplates;
 
   setAll(".trust span", t.trust);
 
-  // Stats — сандар жана алардын түшүндүрмөлөрү
+  // Services
+  const serviceHead = document.querySelector("#services .section-head");
+  serviceHead.querySelector(".eyebrow").textContent = t.serviceEyebrow;
+  serviceHead.querySelector("h2").textContent = t.serviceTitle;
+  serviceHead.querySelector("p").textContent = t.serviceDesc;
+
+  setAll("#services .feature h3", t.serviceNames);
+  setAll("#services .feature p", t.serviceTexts);
+  setAll("#services .feature .primary", t.serviceButtons);
+
+  // Stats
   setAll(".stat strong", t.statsNumbers);
   setAll(".stat span", t.statsLabels);
 
   // Features
-  setAll(".feature h3", t.featureNames);
-  setAll(".feature p", t.featureTexts);
+  setAll(".feature h3", t.featureNames.concat(t.serviceNames));
+  setAll(".feature p", t.featureTexts.concat(t.serviceTexts));
 
   // Section headings
-  setAll(".section-head .eyebrow", [
-    t.featureEyebrow,
-    t.templateEyebrow,
-    t.howEyebrow
-  ]);
+  const featureHead = document.querySelectorAll("main > section .section-head");
 
-  setAll(".section-head h2", [
-    t.featureTitle,
-    t.templateTitle,
-    t.howTitle
-  ]);
+  featureHead[1].querySelector(".eyebrow").textContent = t.featureEyebrow;
+  featureHead[1].querySelector("h2").textContent = t.featureTitle;
+  featureHead[1].querySelector("p").textContent = t.featureDesc;
 
-  setAll(".section-head p", [
-    t.featureDesc,
-    t.templateDesc,
-    t.howDesc
-  ]);
+  featureHead[2].querySelector(".eyebrow").textContent = t.templateEyebrow;
+  featureHead[2].querySelector("h2").textContent = t.templateTitle;
+  featureHead[2].querySelector("p").textContent = t.templateDesc;
+
+  featureHead[3].querySelector(".eyebrow").textContent = t.howEyebrow;
+  featureHead[3].querySelector("h2").textContent = t.howTitle;
+  featureHead[3].querySelector("p").textContent = t.howDesc;
 
   // Templates
   setAll(".template-info span", t.templateTypes);
   setAll(".mini-invite em", t.miniInvites);
-
   document.querySelector(".center .primary").textContent = t.allTemplates;
 
   // How it works
@@ -1292,7 +1336,6 @@ document.addEventListener("DOMContentLoaded", function() {
   setLanguage(savedLanguage);
 });
 </script>
+
 </body>
 </html>
-
-
