@@ -4,295 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#faf8f3">
-<meta name="description" content="KUTTOI — өзгөчө күндөргө арналган премиум электрондук чакыруулар.">
-<title>KUTTOI — Digital Invitations</title>
+<meta name="description" content="KUTTOI — электрондук чакыруу конструктору.">
+<title>KUTTOI — Чакыруу конструктору</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#b29462;--gold-dark:#927344;--ink:#302b27;--muted:#82776c;--cream:#faf8f3;--ivory:#f3efe6;--white:#fffefa;--line:rgba(146,115,68,.20);--shadow:0 20px 60px rgba(54,43,30,.09);--serif:"Cormorant Garamond",Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}
-a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
-.container{width:min(1180px,calc(100% - 48px));margin:auto}
-header{position:sticky;top:0;z-index:100;background:rgba(250,248,243,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-family:var(--serif);font-size:35px;letter-spacing:5px;font-weight:600;color:var(--ink)}
-.brand small{display:block;font:8px "DM Sans",sans-serif;letter-spacing:4px;text-align:center;color:var(--gold-dark);margin-top:1px}
-.navlinks{display:flex;gap:35px;font-size:12px;color:#62594e;letter-spacing:.5px}
-.navlinks a{transition:.3s}.navlinks a:hover{color:var(--gold-dark)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.language-switch{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:30px;background:var(--white)}
-.lang-btn{border:0;background:transparent;color:var(--gold-dark);padding:7px 10px;border-radius:20px;font-size:10px;font-weight:bold}
-.lang-btn.active{background:var(--ink);color:white}
-.login{border:1px solid var(--gold);border-radius:30px;padding:11px 22px;background:transparent;color:var(--ink);font-size:12px;transition:.3s}
-.login:hover{background:var(--ink);color:white;border-color:var(--ink)}
-.menu{display:none;background:none;border:0;color:var(--ink);font-size:25px}
-.primary{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:white;padding:16px 27px;font-size:11px;letter-spacing:1px;transition:.35s;box-shadow:0 8px 25px rgba(48,43,39,.12)}
-.primary:hover{background:var(--gold-dark);border-color:var(--gold-dark);transform:translateY(-3px);box-shadow:0 12px 28px rgba(146,115,68,.2)}
-.text-link{font-size:11px;letter-spacing:1px;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:6px}
-.hero{padding:90px 0;background:radial-gradient(ellipse at 80% 20%,rgba(201,183,148,.20),transparent 40%),linear-gradient(115deg,#faf8f3,#f1ece2 65%,#e9dfcf)}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-.eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dark);font-weight:600}
-h1{font:normal clamp(52px,6vw,78px)/.99 var(--serif);color:var(--ink);margin:27px 0;letter-spacing:-1.5px}
-.hero-copy{max-width:480px;color:var(--muted);line-height:2;font-size:13px}
-.cta-row{display:flex;align-items:center;gap:25px;margin-top:35px;flex-wrap:wrap}
-.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:42px;color:#887d70;font-size:10px}
-.trust span:before{content:"✦";color:var(--gold);margin-right:7px}
-.hero-art{position:relative;min-height:540px;display:flex;align-items:center;justify-content:center}
-.art-back{position:absolute;width:75%;height:88%;border-radius:48% 48% 2px 2px;background:linear-gradient(145deg,#d9c9ac,#c5ae89);transform:rotate(5deg);opacity:.7}
-.invite-card{position:relative;width:340px;min-height:445px;background:#fffdf7;border:1px solid #d8c6a5;outline:7px solid rgba(255,255,255,.65);box-shadow:0 30px 80px rgba(57,44,27,.17);padding:38px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:floatCard 6s ease-in-out infinite}
-.invite-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(178,148,98,.35);pointer-events:none}
-.flower{font-size:43px;color:var(--gold)}
-.invite-kicker{font:10px var(--serif);letter-spacing:4px;color:var(--gold-dark);margin-top:22px}
-.couple{font:43px/1.05 var(--serif);color:var(--ink);margin:25px 0 15px}
-.invite-date{font:11px var(--serif);letter-spacing:3px;color:var(--gold-dark)}
-.invite-line{width:60px;height:1px;background:var(--gold);margin:23px auto}
-.invite-foot{font:10px var(--serif);color:#85755d;letter-spacing:2px}
-.float-note{position:absolute;right:-5px;bottom:35px;background:var(--white);padding:16px 22px;border:1px solid var(--line);box-shadow:var(--shadow);font:13px var(--serif);color:var(--gold-dark)}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.stats{background:#fffefa;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-.stat{border-right:1px solid var(--line)}.stat:last-child{border-right:0}
-.stat strong{display:block;font:36px var(--serif);color:var(--gold-dark);font-weight:500}
-.stat span{font-size:10px;letter-spacing:1px;color:var(--muted)}
-section{padding:100px 0}
-.section-head{text-align:center;max-width:680px;margin:0 auto 55px}
-.section-head .eyebrow{margin-bottom:17px}
-h2{font:normal clamp(36px,4.5vw,52px)/1.1 var(--serif);color:var(--ink);margin-bottom:16px}
-.section-head p{font-size:12px;line-height:2;color:var(--muted)}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.feature{position:relative;background:var(--white);border:1px solid var(--line);padding:34px 28px;transition:.4s}
-.feature:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(178,148,98,.5)}
-.feature-icon{width:48px;height:48px;border:1px solid rgba(178,148,98,.45);border-radius:50%;display:grid;place-items:center;background:#f6f1e7;color:var(--gold-dark);font-size:20px;margin-bottom:24px}
-.feature h3{font:25px var(--serif);font-weight:500;margin-bottom:13px;color:var(--ink)}
-.feature p{font-size:11px;line-height:2;color:var(--muted)}
-#services{background:#f4f0e8}
-#services .features{grid-template-columns:repeat(2,1fr);max-width:900px;margin:auto;gap:28px}
-#services .feature{padding:42px 38px;min-height:290px;box-shadow:0 12px 40px rgba(54,43,30,.04)}
-#services .feature:after{content:"KUTTOI";position:absolute;right:22px;top:20px;font:10px var(--serif);letter-spacing:3px;color:rgba(146,115,68,.35)}
-#services .feature p{min-height:75px;margin-bottom:24px}
-#services .primary{margin-top:5px}
-.templates{background:#f1ece3}
-.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.template{background:var(--white);overflow:hidden;border:1px solid var(--line);transition:.4s}
-.template:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
-.template-preview{height:330px;display:grid;place-items:center;padding:25px;background:linear-gradient(140deg,#e7d9c3,#f5eee2)}
-.template:nth-child(2) .template-preview{background:linear-gradient(140deg,#ded8cb,#f3eee5)}
-.template:nth-child(3) .template-preview{background:linear-gradient(140deg,#e6d8d1,#f5eae3)}
-.mini-invite{width:190px;height:255px;background:#fffdf8;box-shadow:0 18px 35px rgba(57,44,27,.17);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;border:1px solid #cdb98f;outline:5px solid rgba(255,255,255,.65)}
-.mini-invite em{font:italic 12px var(--serif);color:var(--gold-dark)}
-.mini-invite b{font:29px/1.05 var(--serif);font-weight:500;color:var(--ink);margin:16px 0}
-.mini-invite small{font:9px var(--serif);letter-spacing:2px;color:var(--gold-dark)}
-.template-info{padding:23px 22px;display:flex;justify-content:space-between;align-items:center}
-.template-info strong{font:22px var(--serif);font-weight:500}
-.template-info span{font-size:9px;color:var(--gold-dark);letter-spacing:.5px}
-.center{text-align:center;margin-top:40px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.step{text-align:center;padding:25px 18px;border-top:1px solid var(--line)}
-.step-num{font:43px var(--serif);color:var(--gold);margin-bottom:20px}
-.step h3{font:24px var(--serif);font-weight:500;margin-bottom:13px}
-.step p{font-size:11px;line-height:2;color:var(--muted)}
-.banner{background:linear-gradient(rgba(42,37,31,.88),rgba(42,37,31,.91)),linear-gradient(135deg,#78664d,#29241e);color:white;padding:85px 20px;text-align:center}
-.banner h2{color:white;margin:18px 0}
-.banner p{font-size:12px;color:#ded4c4;margin-bottom:30px;line-height:2}
-.banner .primary{background:#c2a575;color:#28231d;border-color:#c2a575}
-.banner .primary:hover{background:white;border-color:white}
-footer{padding:45px 0;background:#fffefa;border-top:1px solid var(--line)}
-.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer p{font-size:10px;color:var(--muted)}
-@media(prefers-reduced-motion:no-preference){.feature,.template,.step{animation:reveal .7s ease both}@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
-@media(max-width:760px){
-.container{width:min(100% - 30px,560px)}.nav{height:70px}.brand{font-size:29px}
-.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:24px;background:var(--cream);flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}
-.navlinks.mobile-open{display:flex}.menu{display:block}.login{padding:9px 13px;font-size:10px}
-.hero{padding:55px 0 45px}.hero-grid{grid-template-columns:1fr;gap:15px}h1{font-size:54px;margin:20px 0}.hero-copy{font-size:12px}
-.hero-art{min-height:420px}.invite-card{min-height:355px;width:270px}.couple{font-size:35px}
-.float-note{right:0;bottom:12px;padding:12px 15px}.stats{padding:25px 0}.stats-grid{gap:5px}
-.stat strong{font-size:25px}.stat span{font-size:8px;letter-spacing:0}
-section{padding:70px 0}.section-head{margin-bottom:35px}h2{font-size:37px}
-.features,.template-grid,.steps,#services .features{grid-template-columns:1fr}
-#services .feature{padding:30px 25px;min-height:auto}#services .feature p{min-height:auto}
-.template-preview{height:290px}.step{padding:25px 10px}.banner{padding:65px 20px}
-.footer-row{text-align:center;justify-content:center}
-}
-@media(max-width:380px){.nav-actions{gap:6px}.lang-btn{padding:7px}.login{padding:8px 10px}h1{font-size:47px}.trust{gap:12px}}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}a{text-decoration:none;color:inherit}button,input,textarea,select{font:inherit}.container{width:min(1180px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{font:600 34px var(--serif);letter-spacing:5px}.brand small{display:block;text-align:center;font:8px "DM Sans";letter-spacing:4px;color:var(--gold-dark)}.navright{display:flex;align-items:center;gap:12px}.lang{border:1px solid var(--line);background:var(--white);padding:8px 12px;border-radius:30px;color:var(--gold-dark);font-size:10px}.lang.active{background:var(--ink);color:white}.back{font-size:11px;border-bottom:1px solid var(--gold);padding-bottom:5px}
+.hero{padding:55px 0 35px;text-align:center;background:radial-gradient(ellipse at 80% 10%,rgba(201,183,148,.2),transparent 40%),linear-gradient(115deg,#faf8f3,#f1ece2)}.eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dark);font-weight:700}.hero h1{font:500 clamp(42px,6vw,65px)/1.05 var(--serif);margin:15px 0}.hero p{font-size:12px;color:var(--muted);line-height:1.9;max-width:650px;margin:auto}
+main{padding:45px 0 85px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:28px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);box-shadow:0 12px 40px rgba(54,43,30,.045);padding:30px}.panel h2{font:500 30px var(--serif);margin-bottom:7px}.sub{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:24px}.field{margin-bottom:17px}.field label{display:block;font-size:10px;letter-spacing:.5px;color:#655b50;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #e5ddcf;background:#fffefa;padding:12px 13px;color:var(--ink);outline:none;border-radius:2px;font-size:12px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}.field textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}.pick{border:1px solid var(--line);background:#f5f0e7;padding:8px;cursor:pointer;text-align:center;transition:.2s}.pick.active{border:2px solid var(--gold-dark);padding:7px;box-shadow:0 5px 16px rgba(146,115,68,.12)}.swatch{height:78px;display:grid;place-items:center;background:#e7d9c3;color:var(--gold-dark);font:italic 18px var(--serif)}.pick:nth-child(2) .swatch{background:#ded8cb}.pick:nth-child(3) .swatch{background:#e6d8d1}.pick span{display:block;font:15px var(--serif);margin-top:7px}.upload{border:1px dashed #cdb98f;padding:13px;background:#faf7f0}.upload input{border:0;padding:0;background:transparent}.hint{font-size:9px;color:var(--muted);margin-top:6px;line-height:1.6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:white;font-size:10px;letter-spacing:.7px;cursor:pointer;transition:.25s}.btn:hover{background:var(--gold-dark);border-color:var(--gold-dark);transform:translateY(-2px)}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--gold)}.preview-wrap{position:sticky;top:100px}.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.preview-top h2{font:500 27px var(--serif)}.live{font-size:9px;color:var(--gold-dark);letter-spacing:1px}.invite{position:relative;min-height:540px;background:#fffdf7;border:1px solid #d8c6a5;outline:7px solid rgba(255,255,255,.75);box-shadow:var(--shadow);padding:42px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.invite:before{content:"";position:absolute;inset:13px;border:1px solid rgba(178,148,98,.4);pointer-events:none}.invite.theme2{background:#f7f5ef;border-color:#c9c0ae}.invite.theme3{background:#fff8f5;border-color:#d9bdb4}.invite .floral{font-size:38px;color:var(--gold)}.invite .kicker{font:11px var(--serif);letter-spacing:3px;color:var(--gold-dark);margin-top:20px}.invite .names{font:clamp(34px,4vw,48px)/1.03 var(--serif);margin:25px 0 18px;white-space:pre-line;overflow-wrap:anywhere}.invite .date{font:11px var(--serif);letter-spacing:2px;color:var(--gold-dark)}.rule{width:58px;height:1px;background:var(--gold);margin:22px auto}.invite .message{font:15px/1.7 var(--serif);max-width:290px;color:#776957;white-space:pre-line}.invite .place{font:11px/1.8 "DM Sans";color:#857b6e;margin-top:20px;max-width:280px}.invite .photo{width:100px;height:100px;border-radius:50%;object-fit:cover;margin:17px 0;border:3px solid #fff;box-shadow:0 4px 18px #0002;display:none}.invite .foot{font:9px var(--serif);letter-spacing:2px;color:#85755d;margin-top:24px}.note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:17px}.notice{background:#f5f0e7;border-left:2px solid var(--gold);padding:13px 15px;font-size:10px;line-height:1.8;color:#6d6255;margin-top:18px}
+footer{padding:30px 0;background:#fffefa;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.invite{min-height:490px}.panel{padding:23px}.hero{padding:42px 0 28px}}
+@media(max-width:480px){.container{width:calc(100% - 24px)}.nav{height:68px}.brand{font-size:28px}.back{font-size:9px}.hero h1{font-size:43px}.two{grid-template-columns:1fr 1fr;gap:9px}.panel{padding:19px}.invite{min-height:460px;padding:35px 22px}.actions .btn{flex:1}.templates{gap:7px}.swatch{height:65px}.pick span{font-size:13px}}
+@media print{header,.hero,.form-panel,.preview-top,.note,.notice,footer{display:none!important}body{background:white}.container,main{width:100%;padding:0;margin:0}.layout{display:block}.preview-wrap{position:static}.invite{width:100%;min-height:95vh;box-shadow:none;outline:0;border:0;page-break-inside:avoid}}
 </style>
 </head>
 <body>
-<header>
- <div class="container nav">
-  <a class="brand" href="#">KUTTOI<small>DIGITAL INVITATIONS</small></a>
-  <nav class="navlinks" id="navlinks">
-   <a href="#templates" data-i18n="nav0">Шаблондор</a>
-   <a href="#how" data-i18n="nav1">Кантип иштейт</a>
-   <a href="#prices" data-i18n="nav2">Баалар</a>
-  </nav>
-  <div class="nav-actions">
-   <div class="language-switch">
-    <button class="lang-btn active" id="lang-ky" onclick="setLanguage('ky')">КЫР</button>
-    <button class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">РУС</button>
-   </div>
-   <button class="login" type="button" onclick="showLogin()" data-i18n="login">Кирүү</button>
-   <button class="menu" type="button" aria-label="Меню" onclick="document.getElementById('navlinks').classList.toggle('mobile-open')">☰</button>
-  </div>
- </div>
-</header>
-<main>
-<section class="hero">
- <div class="container hero-grid">
-  <div>
-   <div class="eyebrow" data-i18n="heroEyebrow">Сиздин өзгөчө күнүңүз үчүн</div>
-   <h1 data-html="heroTitle">Ар бир той —<br>өзгөчө тарых.</h1>
-   <p class="hero-copy" data-i18n="heroCopy">Кооз шаблонду тандаңыз, жакындарыңыздын ысымдарын жана майрамдын маалыматын кошуңуз. Даяр электрондук чакырууңузду бир шилтеме менен бөлүшүңүз.</p>
-   <div class="cta-row">
-    <a class="primary" href="#services" data-i18n="create">Чакыруу түзүү →</a>
-    <a class="text-link" href="#templates" data-i18n="viewTemplates">Шаблондорду көрүү</a>
-   </div>
-   <div class="trust"><span data-i18n="trust0">8+ уникалдуу шаблон</span><span data-i18n="trust1">Телефонго ылайык</span><span data-i18n="trust2">RSVP жана карта</span></div>
-  </div>
-  <div class="hero-art">
-   <div class="art-back"></div>
-   <div class="invite-card">
-    <div class="flower">❀</div>
-    <div class="invite-kicker" data-i18n="inviteKicker">СИЗДИ ТОЙГО ЧАКЫРАБЫЗ</div>
-    <div class="couple">Азамат<br><span style="font-size:23px;color:#b29462">&</span><br>Аида</div>
-    <div class="invite-date">12 · 10 · 2026</div><div class="invite-line"></div>
-    <div class="invite-foot" data-i18n="inviteFoot">БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ</div>
-   </div>
-   <div class="float-note" data-i18n="floatNote">♡ Сүйүү менен даярдалды</div>
-  </div>
- </div>
+<header><div class="container nav">
+<a class="brand" href="index.html">KUTTOI<small>DIGITAL INVITATIONS</small></a>
+<div class="navright"><a class="back" href="index.html" data-t="back">← Башкы бет</a><button class="lang active" id="ky" onclick="setLang('ky')">КЫР</button><button class="lang" id="ru" onclick="setLang('ru')">РУС</button></div>
+</div></header>
+<div class="hero"><div class="container"><div class="eyebrow" data-t="eyebrow">СИЗДИН ӨЗГӨЧӨ КҮНҮҢҮЗ</div><h1 data-t="title">Өз чакырууңузду жаратыңыз</h1><p data-t="desc">Маалыматтарды толтуруңуз — чакырууңуз дароо жаңыланып, оң жакта көрүнөт. Дизайнды тандап, жакындарыңыз менен бөлүшүңүз.</p></div></div>
+<main><div class="container layout">
+<section class="panel form-panel">
+<h2 data-t="formTitle">Чакыруу маалыматы</h2><p class="sub" data-t="formSub">Алгач чакыруу стилин тандап, төмөнкү талааларды толтуруңуз.</p>
+<div class="eyebrow" data-t="design">ДИЗАЙН ТАНДОО</div>
+<div class="templates">
+<button class="pick active" data-theme="1" type="button" onclick="setTheme(1)"><div class="swatch">❀</div><span>Rose Classic</span></button>
+<button class="pick" data-theme="2" type="button" onclick="setTheme(2)"><div class="swatch">✧</div><span>Soft Beige</span></button>
+<button class="pick" data-theme="3" type="button" onclick="setTheme(3)"><div class="swatch">♡</div><span>Blush Garden</span></button>
+</div>
+<div class="field"><label for="event" data-t="eventLabel">Майрамдын түрү</label><select id="event" onchange="updatePreview()"><option value="wedding" data-t="wedding">Үйлөнүү тою</option><option value="birthday" data-t="birthday">Туулган күн</option><option value="besik" data-t="besik">Бешик той</option><option value="jubilee" data-t="jubilee">Маараке</option><option value="other" data-t="other">Башка майрам</option></select></div>
+<div class="two">
+<div class="field"><label for="name1" data-t="name1">Биринчи ысым</label><input id="name1" placeholder="Азамат" value="Азамат" oninput="updatePreview()"></div>
+<div class="field"><label for="name2" data-t="name2">Экинчи ысым</label><input id="name2" placeholder="Аида" value="Аида" oninput="updatePreview()"></div>
+</div>
+<div class="two">
+<div class="field"><label for="date" data-t="date">Күнү</label><input id="date" type="date" value="2026-10-12" oninput="updatePreview()"></div>
+<div class="field"><label for="time" data-t="time">Убактысы</label><input id="time" type="time" value="17:00" oninput="updatePreview()"></div>
+</div>
+<div class="field"><label for="venue" data-t="venue">Өтүүчү жай / ресторан</label><input id="venue" placeholder="Мисалы: Ак сарай рестораны" oninput="updatePreview()"></div>
+<div class="field"><label for="address" data-t="address">Дареги</label><input id="address" placeholder="Шаар, көчө, дарек" oninput="updatePreview()"></div>
+<div class="field"><label for="map" data-t="map">Карта шилтемеси (кааласаңыз)</label><input id="map" type="url" placeholder="https://maps.google.com/..." oninput="updatePreview()"><p class="hint" data-t="mapHint">Google Maps'тен жайгашкан жердин шилтемесин көчүрүп коюңуз.</p></div>
+<div class="field"><label for="message" data-t="message">Кошумча текст</label><textarea id="message" oninput="updatePreview()">Бул кубанычтуу күнүбүздө сизди жаныбызда көрүүгө кубанычтабыз!</textarea></div>
+<div class="field"><label for="photo" data-t="photo">Сүрөт жүктөө (кааласаңыз)</label><div class="upload"><input id="photo" type="file" accept="image/*" onchange="loadPhoto(event)"><p class="hint" data-t="photoHint">Сүрөт ушул түзмөктө алдын ала көрүү үчүн гана колдонулат.</p></div></div>
+<div class="actions"><button class="btn" type="button" onclick="shareInvite()" data-t="share">WhatsApp аркылуу бөлүшүү ↗</button><button class="btn secondary" type="button" onclick="window.print()" data-t="pdf">PDF / Басып чыгаруу</button></div>
+<div class="notice" data-t="disclaimer">Эскертүү: бул биринчи версияда чакыруу алдын ала көрүлөт жана бөлүшүү үчүн текст даярдалат. Өзүнчө интернет-шилтеме түзүү, RSVP жоопторун сактоо жана кардар кабинети кийинки этапта серверге туташтырылат.</div>
 </section>
-<section id="services">
- <div class="container">
-  <div class="section-head"><div class="eyebrow" data-i18n="serviceEyebrow">KUTTOI кызматтары</div><h2 data-i18n="serviceTitle">Чакырууңузду кантип даярдайбыз?</h2><p data-i18n="serviceDesc">Өзүңүзгө ыңгайлуу жолду тандаңыз.</p></div>
-  <div class="features">
-   <article class="feature"><div class="feature-icon">✧</div><h3 data-i18n="serviceName0">Өзүм жасайм</h3><p data-i18n="serviceText0">Даяр шаблондордун ичинен жакканын тандап, ысымдарды, датаны жана башка маалыматтарды өзүңүз киргизип чакыруу түзүңүз.</p><a class="primary" href="#templates" data-i18n="serviceButton0">Шаблондорду көрүү →</a></article>
-   <article class="feature"><div class="feature-icon">✉</div><h3 data-i18n="serviceName1">Мага жасап бериңиз</h3><p data-i18n="serviceText1">Чакырууңузду бизге даярдатыңыз. Керектүү маалыматтарды жөнөтүңүз, калганын KUTTOI командасы аткарат.</p><a class="primary" href="#prices" data-i18n="serviceButton1">Байланышуу →</a></article>
-  </div>
- </div>
+<section class="preview-wrap">
+<div class="preview-top"><h2 data-t="previewTitle">Алдын ала көрүү</h2><span class="live">● LIVE PREVIEW</span></div>
+<div class="invite" id="invite">
+<div class="floral" id="floral">❀</div><div class="kicker" id="previewKicker">СИЗДИ ТОЙГО ЧАКЫРАБЫЗ</div>
+<img class="photo" id="previewPhoto" alt="Жүктөлгөн сүрөт">
+<div class="names" id="previewNames">Азамат<br>&<br>Аида</div>
+<div class="date" id="previewDate">12 · 10 · 2026</div><div class="rule"></div>
+<div class="message" id="previewMessage">Бул кубанычтуу күнүбүздө сизди жаныбызда көрүүгө кубанычтабыз!</div>
+<div class="place" id="previewPlace"></div><div class="foot" id="previewFoot">БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ</div>
+</div>
+<p class="note" data-t="previewNote">Маалыматты өзгөрткөн сайын чакыруу автоматтык түрдө жаңыланат. Дизайнды басып чыгарууга да болот.</p>
+<div class="actions"><button class="btn secondary" type="button" onclick="resetForm()" data-t="reset">Маалыматты тазалоо</button></div>
 </section>
-<div class="stats"><div class="container stats-grid">
- <div class="stat"><strong>8+</strong><span data-i18n="stat0">Даяр шаблон</span></div>
- <div class="stat"><strong data-i18n="statNumber1">5 мүнөт</strong><span data-i18n="stat1">Чакыруу түзүүгө</span></div>
- <div class="stat"><strong data-i18n="statNumber2">1 шилтеме</strong><span data-i18n="stat2">Бардык маалымат бир жерде</span></div>
-</div></div>
-<section>
- <div class="container">
-  <div class="section-head"><div class="eyebrow" data-i18n="featureEyebrow">KUTTOI мүмкүнчүлүктөрү</div><h2 data-i18n="featureTitle">Чакыруу — бир шилтемеде</h2><p data-i18n="featureDesc">Конокторуңуз үчүн керектүү маалыматтардын баары кооз жана ыңгайлуу баракта топтолот.</p></div>
-  <div class="features">
-   <article class="feature"><div class="feature-icon">♡</div><h3 data-i18n="featureName0">Жеке чакыруу</h3><p data-i18n="featureText0">Ысымдар, дата, убакыт жана майрамдын өзгөчө маанайы — сиз каалагандай.</p></article>
-   <article class="feature"><div class="feature-icon">⌖</div><h3 data-i18n="featureName1">Карта жана дарек</h3><p data-i18n="featureText1">Өтүүчү жайдын дарегин кошуп, конокторго жолду оңой табууга жардам бериңиз.</p></article>
-   <article class="feature"><div class="feature-icon">✓</div><h3 data-i18n="featureName2">RSVP жооптору</h3><p data-i18n="featureText2">Коноктор катыша аларын билдирип, жоопторун бир жерден көрүүгө шарт түзүңүз.</p></article>
-  </div>
- </div>
-</section>
-<section class="templates" id="templates">
- <div class="container">
-  <div class="section-head"><div class="eyebrow" data-i18n="templateEyebrow">Сизге арналган коллекция</div><h2 data-i18n="templateTitle">Чакыруу шаблондору</h2><p data-i18n="templateDesc">Ар бир стиль өзүнчө маанай тартуулайт. Өзүңүзгө жаккан үлгүнү тандаңыз.</p></div>
-  <div class="template-grid">
-   <article class="template"><div class="template-preview"><div class="mini-invite"><em data-i18n="mini0">Сизди тойго чакырабыз</em><b>Азамат<br>&<br>Аида</b><small>12 · 10 · 2026</small></div></div><div class="template-info"><strong>Rose Classic</strong><span data-i18n="type0">Романтикалуу</span></div></article>
-   <article class="template"><div class="template-preview"><div class="mini-invite"><em data-i18n="mini1">Биздин өзгөчө күнүбүз</em><b>Марк<br>&<br>Раушан</b><small>18 · 08 · 2026</small></div></div><div class="template-info"><strong>Soft Beige</strong><span data-i18n="type1">Минимализм</span></div></article>
-   <article class="template"><div class="template-preview"><div class="mini-invite"><em data-i18n="mini2">Сүйүү менен</em><b>Нурбек<br>&<br>Айжан</b><small>05 · 09 · 2026</small></div></div><div class="template-info"><strong>Blush Garden</strong><span data-i18n="type2">Гүлдүү стиль</span></div></article>
-  </div>
-  <div class="center"><a class="primary" href="#login" data-i18n="allTemplates">Бардык шаблондорду көрүү →</a></div>
- </div>
-</section>
-<section id="how">
- <div class="container">
-  <div class="section-head"><div class="eyebrow" data-i18n="howEyebrow">Жөнөкөй жана ыңгайлуу</div><h2 data-i18n="howTitle">Үч кадам менен даяр</h2><p data-i18n="howDesc">Татаал программалардын кереги жок. Баарын сайттын өзүндө жасайсыз.</p></div>
-  <div class="steps">
-   <div class="step"><div class="step-num">01</div><h3 data-i18n="step0">Шаблонду тандаңыз</h3><p data-i18n="stepText0">Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.</p></div>
-   <div class="step"><div class="step-num">02</div><h3 data-i18n="step1">Маалыматты толтуруңуз</h3><p data-i18n="stepText1">Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.</p></div>
-   <div class="step"><div class="step-num">03</div><h3 data-i18n="step2">Шилтемени бөлүшүңүз</h3><p data-i18n="stepText2">Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз.</p></div>
-  </div>
- </div>
-</section>
-<section class="banner" id="prices">
- <div class="container"><div class="eyebrow" style="color:#d8c39e" data-i18n="bannerEyebrow">KUTTOI менен</div><h2 data-i18n="bannerTitle">Өзгөчө күндү өзгөчө баштаңыз</h2><p data-i18n="bannerDesc">Сиздин окуяңызга жарашкан чакырууну бүгүн жаратыңыз.</p><a class="primary" href="#services" data-i18n="choose">Шаблон тандоо →</a></div>
-</section>
-</main>
-<footer id="login"><div class="container footer-row">
- <div><div class="brand">KUTTOI</div><p data-i18n="footerDesc">Куттуу күндөргө чакыруу.</p></div>
- <p>© 2026 KUTTOI · Digital Invitations</p><p data-i18n="footerSocial">Instagram · WhatsApp</p>
-</div></footer>
+</div></main>
+<footer>© 2026 KUTTOI · Digital Invitations</footer>
 <script>
-const translations={
-ky:{
-nav0:"Шаблондор",nav1:"Кантип иштейт",nav2:"Баалар",login:"Кирүү",
-heroEyebrow:"Сиздин өзгөчө күнүңүз үчүн",heroTitle:"Ар бир той —<br>өзгөчө тарых.",
-heroCopy:"Кооз шаблонду тандаңыз, жакындарыңыздын ысымдарын жана майрамдын маалыматын кошуңуз. Даяр электрондук чакырууңузду бир шилтеме менен бөлүшүңүз.",
-create:"Чакыруу түзүү →",viewTemplates:"Шаблондорду көрүү",
-trust0:"8+ уникалдуу шаблон",trust1:"Телефонго ылайык",trust2:"RSVP жана карта",
-serviceEyebrow:"KUTTOI кызматтары",serviceTitle:"Чакырууңузду кантип даярдайбыз?",serviceDesc:"Өзүңүзгө ыңгайлуу жолду тандаңыз.",
-serviceName0:"Өзүм жасайм",serviceName1:"Мага жасап бериңиз",
-serviceText0:"Даяр шаблондордун ичинен жакканын тандап, ысымдарды, датаны жана башка маалыматтарды өзүңүз киргизип чакыруу түзүңүз.",
-serviceText1:"Чакырууңузду бизге даярдатыңыз. Керектүү маалыматтарды жөнөтүңүз, калганын KUTTOI командасы аткарат.",
-serviceButton0:"Шаблондорду көрүү →",serviceButton1:"Байланышуу →",
-stat0:"Даяр шаблон",statNumber1:"5 мүнөт",stat1:"Чакыруу түзүүгө",statNumber2:"1 шилтеме",stat2:"Бардык маалымат бир жерде",
-featureEyebrow:"KUTTOI мүмкүнчүлүктөрү",featureTitle:"Чакыруу — бир шилтемеде",featureDesc:"Конокторуңуз үчүн керектүү маалыматтардын баары кооз жана ыңгайлуу баракта топтолот.",
-featureName0:"Жеке чакыруу",featureName1:"Карта жана дарек",featureName2:"RSVP жооптору",
-featureText0:"Ысымдар, дата, убакыт жана майрамдын өзгөчө маанайы — сиз каалагандай.",
-featureText1:"Өтүүчү жайдын дарегин кошуп, конокторго жолду оңой табууга жардам бериңиз.",
-featureText2:"Коноктор катыша аларын билдирип, жоопторун бир жерден көрүүгө шарт түзүңүз.",
-templateEyebrow:"Сизге арналган коллекция",templateTitle:"Чакыруу шаблондору",templateDesc:"Ар бир стиль өзүнчө маанай тартуулайт. Өзүңүзгө жаккан үлгүнү тандаңыз.",
-type0:"Романтикалуу",type1:"Минимализм",type2:"Гүлдүү стиль",allTemplates:"Бардык шаблондорду көрүү →",
-howEyebrow:"Жөнөкөй жана ыңгайлуу",howTitle:"Үч кадам менен даяр",howDesc:"Татаал программалардын кереги жок. Баарын сайттын өзүндө жасайсыз.",
-step0:"Шаблонду тандаңыз",step1:"Маалыматты толтуруңуз",step2:"Шилтемени бөлүшүңүз",
-stepText0:"Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.",stepText1:"Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.",stepText2:"Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз.",
-bannerEyebrow:"KUTTOI менен",bannerTitle:"Өзгөчө күндү өзгөчө баштаңыз",bannerDesc:"Сиздин окуяңызга жарашкан чакырууну бүгүн жаратыңыз.",choose:"Шаблон тандоо →",
-footerDesc:"Куттуу күндөргө чакыруу.",footerSocial:"Instagram · WhatsApp",
-inviteKicker:"СИЗДИ ТОЙГО ЧАКЫРАБЫЗ",inviteFoot:"БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ",floatNote:"♡ Сүйүү менен даярдалды",
-mini0:"Сизди тойго чакырабыз",mini1:"Биздин өзгөчө күнүбүз",mini2:"Сүйүү менен",
-loginAlert:"KUTTOI аккаунтуна кирүү системасы кийинки этапта кошулат."
-},
-ru:{
-nav0:"Шаблоны",nav1:"Как это работает",nav2:"Цены",login:"Войти",
-heroEyebrow:"Для вашего особенного дня",heroTitle:"Каждая свадьба —<br>особенная история.",
-heroCopy:"Выберите красивый шаблон, добавьте имена близких и информацию о празднике. Поделитесь готовым электронным приглашением по одной ссылке.",
-create:"Создать приглашение →",viewTemplates:"Смотреть шаблоны",
-trust0:"8+ уникальных шаблонов",trust1:"Для телефона",trust2:"RSVP и карта",
-serviceEyebrow:"Услуги KUTTOI",serviceTitle:"Как подготовить приглашение?",serviceDesc:"Выберите удобный для вас способ.",
-serviceName0:"Создам самостоятельно",serviceName1:"Закажите у нас",
-serviceText0:"Выберите понравившийся шаблон, самостоятельно добавьте имена, дату и другую информацию, чтобы создать приглашение.",
-serviceText1:"Поручите создание приглашения нам. Отправьте необходимую информацию, а команда KUTTOI подготовит его для вас.",
-serviceButton0:"Смотреть шаблоны →",serviceButton1:"Связаться →",
-stat0:"Готовые шаблоны",statNumber1:"5 минут",stat1:"На создание приглашения",statNumber2:"1 ссылка",stat2:"Вся информация в одном месте",
-featureEyebrow:"Возможности KUTTOI",featureTitle:"Приглашение — в одной ссылке",featureDesc:"Вся необходимая информация для ваших гостей собрана на одной красивой и удобной странице.",
-featureName0:"Персональное приглашение",featureName1:"Карта и адрес",featureName2:"Ответы RSVP",
-featureText0:"Имена, дата, время и особая атмосфера праздника — так, как хотите именно вы.",
-featureText1:"Добавьте адрес мероприятия, чтобы гостям было легко найти дорогу.",
-featureText2:"Гости смогут сообщить о своём участии, а вы увидите все ответы в одном месте.",
-templateEyebrow:"Коллекция для вас",templateTitle:"Шаблоны приглашений",templateDesc:"Каждый стиль создаёт особое настроение. Выберите понравившийся вариант.",
-type0:"Романтический",type1:"Минимализм",type2:"Цветочный стиль",allTemplates:"Посмотреть все шаблоны →",
-howEyebrow:"Просто и удобно",howTitle:"Готово за три шага",howDesc:"Не нужны сложные программы. Всё можно сделать прямо на сайте.",
-step0:"Выберите шаблон",step1:"Заполните информацию",step2:"Поделитесь ссылкой",
-stepText0:"Выберите понравившийся дизайн приглашения из каталога.",stepText1:"Добавьте имена, дату, адрес и фотографии.",stepText2:"Отправьте готовое приглашение близким через WhatsApp.",
-bannerEyebrow:"Вместе с KUTTOI",bannerTitle:"Начните особенный день красиво",bannerDesc:"Создайте приглашение, которое подходит именно вашей истории.",choose:"Выбрать шаблон →",
-footerDesc:"Приглашения для счастливых дней.",footerSocial:"Instagram · WhatsApp",
-inviteKicker:"ПРИГЛАШАЕМ ВАС НА СВАДЬБУ",inviteFoot:"НАШ САМЫЙ СЧАСТЛИВЫЙ ДЕНЬ",floatNote:"♡ Создано с любовью",
-mini0:"Приглашаем на свадьбу",mini1:"Наш особенный день",mini2:"С любовью",
-loginAlert:"Система входа в аккаунт KUTTOI будет добавлена на следующем этапе."
-}
+const words={
+ky:{back:"← Башкы бет",eyebrow:"СИЗДИН ӨЗГӨЧӨ КҮНҮҢҮЗ",title:"Өз чакырууңузду жаратыңыз",desc:"Маалыматтарды толтуруңуз — чакырууңуз дароо жаңыланып, оң жакта көрүнөт. Дизайнды тандап, жакындарыңыз менен бөлүшүңүз.",formTitle:"Чакыруу маалыматы",formSub:"Алгач чакыруу стилин тандап, төмөнкү талааларды толтуруңуз.",design:"ДИЗАЙН ТАНДОО",eventLabel:"Майрамдын түрү",wedding:"Үйлөнүү тою",birthday:"Туулган күн",besik:"Бешик той",jubilee:"Маараке",other:"Башка майрам",name1:"Биринчи ысым",name2:"Экинчи ысым",date:"Күнү",time:"Убактысы",venue:"Өтүүчү жай / ресторан",address:"Дареги",map:"Карта шилтемеси (кааласаңыз)",mapHint:"Google Maps'тен жайгашкан жердин шилтемесин көчүрүп коюңуз.",message:"Кошумча текст",photo:"Сүрөт жүктөө (кааласаңыз)",photoHint:"Сүрөт ушул түзмөктө алдын ала көрүү үчүн гана колдонулат.",share:"WhatsApp аркылуу бөлүшүү ↗",pdf:"PDF / Басып чыгаруу",disclaimer:"Эскертүү: бул биринчи версияда чакыруу алдын ала көрүлөт жана бөлүшүү үчүн текст даярдалат. Өзүнчө интернет-шилтеме түзүү, RSVP жоопторун сактоо жана кардар кабинети кийинки этапта серверге туташтырылат.",previewTitle:"Алдын ала көрүү",previewNote:"Маалыматты өзгөрткөн сайын чакыруу автоматтык түрдө жаңыланат. Дизайнды басып чыгарууга да болот.",reset:"Маалыматты тазалоо",kickerWedding:"СИЗДИ ТОЙГО ЧАКЫРАБЫЗ",kickerBirthday:"ТУУЛГАН КҮНГӨ ЧАКЫРАБЫЗ",kickerBesik:"БЕШИК ТОЙГО ЧАКЫРАБЫЗ",kickerJubilee:"МААРАКЕБИЗГЕ ЧАКЫРАБЫЗ",kickerOther:"МАЙРАМЫБЫЗГА ЧАКЫРАБЫЗ",foot:"БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ",venueLabel:"Өтүүчү жай",addressLabel:"Дарек",timeLabel:"Башталышы",shareTitle:"Биздин чакыруу",shareError:"Бөлүшүү үчүн алгач ысымдарды толтуруңуз."},
+ru:{back:"← На главную",eyebrow:"ВАШ ОСОБЕННЫЙ ДЕНЬ",title:"Создайте своё приглашение",desc:"Заполните данные — приглашение сразу обновится и появится справа. Выберите дизайн и поделитесь им с близкими.",formTitle:"Информация о приглашении",formSub:"Сначала выберите стиль приглашения, затем заполните поля.",design:"ВЫБОР ДИЗАЙНА",eventLabel:"Тип мероприятия",wedding:"Свадьба",birthday:"День рождения",besik:"Бешик-той",jubilee:"Юбилей",other:"Другой праздник",name1:"Первое имя",name2:"Второе имя",date:"Дата",time:"Время",venue:"Место проведения / ресторан",address:"Адрес",map:"Ссылка на карту (необязательно)",mapHint:"Скопируйте ссылку на место из Google Maps.",message:"Дополнительный текст",photo:"Загрузить фото (необязательно)",photoHint:"Фото используется только для предварительного просмотра на этом устройстве.",share:"Поделиться через WhatsApp ↗",pdf:"PDF / Печать",disclaimer:"Важно: в первой версии доступен предварительный просмотр и подготовка текста для отправки. Создание отдельной интернет-ссылки, сохранение RSVP-ответов и личный кабинет будут подключены к серверу на следующем этапе.",previewTitle:"Предварительный просмотр",previewNote:"При изменении данных приглашение обновляется автоматически. Макет также можно распечатать.",reset:"Очистить данные",kickerWedding:"ПРИГЛАШАЕМ ВАС НА СВАДЬБУ",kickerBirthday:"ПРИГЛАШАЕМ НА ДЕНЬ РОЖДЕНИЯ",kickerBesik:"ПРИГЛАШАЕМ НА БЕШИК-ТОЙ",kickerJubilee:"ПРИГЛАШАЕМ НА ЮБИЛЕЙ",kickerOther:"ПРИГЛАШАЕМ НА ПРАЗДНИК",foot:"НАШ САМЫЙ СЧАСТЛИВЫЙ ДЕНЬ",venueLabel:"Место проведения",addressLabel:"Адрес",timeLabel:"Начало",shareTitle:"Наше приглашение",shareError:"Сначала заполните имена."}
 };
-function setLanguage(lang){
- const t=translations[lang];if(!t)return;
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t[key]!==undefined)el.textContent=t[key]});
- document.querySelectorAll("[data-html]").forEach(el=>{const key=el.dataset.html;if(t[key]!==undefined)el.innerHTML=t[key]});
- document.getElementById("lang-ky").classList.toggle("active",lang==="ky");
- document.getElementById("lang-ru").classList.toggle("active",lang==="ru");
- try{localStorage.setItem("kuttoi-language",lang)}catch(e){}
- window.kuttoiLanguage=lang;
+let currentLang='ky', currentTheme=1, photoData='';
+function setLang(lang){currentLang=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t;if(words[lang][k])el.textContent=words[lang][k]});document.getElementById('ky').classList.toggle('active',lang==='ky');document.getElementById('ru').classList.toggle('active',lang==='ru');updatePreview()}
+function setTheme(n){currentTheme=n;document.querySelectorAll('.pick').forEach(b=>b.classList.toggle('active',Number(b.dataset.theme)===n));document.getElementById('invite').className='invite'+(n===1?'':' theme'+n);document.getElementById('floral').textContent=n===1?'❀':n===2?'✧':'❧'}
+function dateText(v){if(!v)return '';let p=v.split('-');return `${p[2]} · ${p[1]} · ${p[0]}`}
+function updatePreview(){
+ const t=words[currentLang],event=document.getElementById('event').value,n1=document.getElementById('name1').value.trim(),n2=document.getElementById('name2').value.trim();
+ const kicker={wedding:t.kickerWedding,birthday:t.kickerBirthday,besik:t.kickerBesik,jubilee:t.kickerJubilee,other:t.kickerOther};
+ document.getElementById('previewKicker').textContent=kicker[event];
+ document.getElementById('previewNames').innerHTML=(n1||'—')+(event==='wedding'?'<br><span style="font-size:.62em;color:#b29462">&</span><br>':'<br>')+(n2||'');
+ document.getElementById('previewDate').textContent=dateText(document.getElementById('date').value);
+ document.getElementById('previewMessage').textContent=document.getElementById('message').value;
+ let venue=document.getElementById('venue').value.trim(),address=document.getElementById('address').value.trim(),time=document.getElementById('time').value;
+ let lines=[];if(venue)lines.push(t.venueLabel+': '+venue);if(address)lines.push(t.addressLabel+': '+address);if(time)lines.push(t.timeLabel+': '+time);
+ document.getElementById('previewPlace').textContent=lines.join('\n');document.getElementById('previewFoot').textContent=t.foot;
 }
-function showLogin(){const lang=window.kuttoiLanguage||"ky";alert(translations[lang].loginAlert)}
-document.addEventListener("DOMContentLoaded",()=>{
- let saved="ky";try{saved=localStorage.getItem("kuttoi-language")||"ky"}catch(e){}
- setLanguage(saved);
- document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("mobile-open")));
-});
+function loadPhoto(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Please select an image.');const reader=new FileReader();reader.onload=()=>{photoData=reader.result;let img=document.getElementById('previewPhoto');img.src=photoData;img.style.display='block'};reader.readAsDataURL(f)}
+function shareInvite(){
+ const t=words[currentLang],n1=document.getElementById('name1').value.trim(),n2=document.getElementById('name2').value.trim();if(!n1&&!n2){alert(t.shareError);return}
+ const event=document.getElementById('event'),eventName=event.options[event.selectedIndex].text;
+ let lines=[t.shareTitle+' 💌',eventName+': '+[n1,n2].filter(Boolean).join(' & '),dateText(document.getElementById('date').value),document.getElementById('time').value,document.getElementById('venue').value,document.getElementById('address').value,document.getElementById('message').value,document.getElementById('map').value].filter(Boolean);
+ window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+}
+function resetForm(){['name1','name2','date','time','venue','address','map','message'].forEach(id=>document.getElementById(id).value='');document.getElementById('photo').value='';document.getElementById('previewPhoto').style.display='none';photoData='';updatePreview()}
+updatePreview();
 </script>
 </body>
 </html>
