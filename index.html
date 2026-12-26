@@ -3,1339 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6ebea">
-<meta name="description" content="KUTTOI — өзгөчө күндөргө арналган электрондук чакыруулар.">
+<meta name="theme-color" content="#faf8f3">
+<meta name="description" content="KUTTOI — өзгөчө күндөргө арналган премиум электрондук чакыруулар.">
 <title>KUTTOI — Digital Invitations</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --rose: #a66e78;
-  --rose-dark: #80565c;
-  --ink: #63474a;
-  --muted: #927b7d;
-  --blush: #f6ebea;
-  --beige: #e9dccf;
-  --cream: #fffaf7;
-  --white: #fff;
-  --line: rgba(128,86,92,.16);
-  --shadow: 0 18px 55px rgba(99,71,74,.10);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: Arial, sans-serif;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.container {
-  width: min(1160px, calc(100% - 40px));
-  margin: auto;
-}
-
-/* HEADER */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255,250,247,.94);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav {
-  height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  font-family: Georgia, serif;
-  font-size: 29px;
-  letter-spacing: 3px;
-  font-weight: bold;
-  color: var(--rose-dark);
-}
-
-.brand small {
-  display: block;
-  font: 9px Arial, sans-serif;
-  letter-spacing: 3px;
-  text-align: center;
-  color: var(--muted);
-  margin-top: 3px;
-}
-
-.navlinks {
-  display: flex;
-  gap: 30px;
-  font-size: 13px;
-  color: #765d60;
-}
-
-.navlinks a:hover {
-  color: var(--rose);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.language-switch {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  background: white;
-}
-
-.lang-btn {
-  border: none;
-  background: transparent;
-  color: var(--rose-dark);
-  padding: 7px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.lang-btn.active {
-  background: var(--rose);
-  color: white;
-}
-
-.login {
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  padding: 11px 19px;
-  background: white;
-  color: var(--rose-dark);
-  font-size: 12px;
-}
-
-.menu {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--ink);
-  font-size: 25px;
-}
-
-/* BUTTONS */
-
-.primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 40px;
-  background: var(--rose);
-  color: white;
-  padding: 15px 26px;
-  box-shadow: 0 9px 22px rgba(166,110,120,.22);
-  font-size: 13px;
-  transition: .2s;
-}
-
-.primary:hover {
-  background: var(--rose-dark);
-  transform: translateY(-2px);
-}
-
-.text-link {
-  font-size: 13px;
-  color: var(--rose-dark);
-  border-bottom: 1px solid #c9a5a8;
-  padding-bottom: 4px;
-}
-
-/* HERO */
-
-.hero {
-  padding: 70px 0;
-  background:
-    radial-gradient(circle at 15% 20%, #f2dfe0, transparent 34%),
-    linear-gradient(120deg,#f8eeee,#f7eee7 55%,#f1e4dd);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: center;
-}
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--rose);
-  font-weight: bold;
-}
-
-h1 {
-  font: normal clamp(42px,5.2vw,68px)/1.08 Georgia,serif;
-  color: #68494e;
-  margin: 20px 0;
-}
-
-.hero-copy {
-  max-width: 510px;
-  color: #876f72;
-  line-height: 1.8;
-  font-size: 15px;
-}
-
-.cta-row {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  margin-top: 30px;
-  flex-wrap: wrap;
-}
-
-.trust {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-  margin-top: 38px;
-  color: #927b7d;
-  font-size: 11px;
-}
-
-.trust span:before {
-  content: "✦";
-  color: var(--rose);
-  margin-right: 7px;
-}
-
-/* INVITATION MOCKUP */
-
-.hero-art {
-  position: relative;
-  min-height: 490px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.art-back {
-  position: absolute;
-  width: 76%;
-  height: 88%;
-  border-radius: 48% 48% 12px 12px;
-  background: #e5c9c7;
-  transform: rotate(5deg);
-}
-
-.invite-card {
-  position: relative;
-  width: 330px;
-  min-height: 420px;
-  background: #fffaf5;
-  border: 8px solid rgba(255,255,255,.75);
-  outline: 1px solid rgba(166,110,120,.3);
-  box-shadow: var(--shadow);
-  padding: 35px 27px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.flower {
-  font-size: 39px;
-  color: #bd8e91;
-}
-
-.invite-kicker {
-  font: 10px Georgia,serif;
-  letter-spacing: 3px;
-  color: #a17c7c;
-  margin-top: 22px;
-}
-
-.couple {
-  font: 37px/1.15 Georgia,serif;
-  color: #79565a;
-  margin: 22px 0 12px;
-}
-
-.invite-date {
-  font: 12px Georgia,serif;
-  letter-spacing: 2px;
-  color: #9b7779;
-}
-
-.invite-line {
-  width: 55px;
-  height: 1px;
-  background: #caa5a5;
-  margin: 20px auto;
-}
-
-.invite-foot {
-  font: 11px Georgia,serif;
-  color: #967b7d;
-  letter-spacing: 1px;
-}
-
-.float-note {
-  position: absolute;
-  right: 0;
-  bottom: 34px;
-  background: white;
-  padding: 14px 18px;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  font: 12px Georgia,serif;
-  color: #80565c;
-}
-
-/* STATS */
-
-.stats {
-  background: white;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  font: 30px Georgia,serif;
-  color: var(--rose-dark);
-  font-weight: normal;
-}
-
-.stat span {
-  font-size: 11px;
-  color: #9b8587;
-}
-
-/* SECTIONS */
-
-section {
-  padding: 85px 0;
-}
-
-.section-head {
-  text-align: center;
-  max-width: 650px;
-  margin: 0 auto 42px;
-}
-
-.section-head .eyebrow {
-  margin-bottom: 13px;
-}
-
-h2 {
-  font: normal clamp(30px,4vw,43px) Georgia,serif;
-  color: #68494e;
-  margin-bottom: 13px;
-}
-
-.section-head p {
-  font-size: 13px;
-  line-height: 1.8;
-  color: #927b7d;
-}
-
-/* FEATURES AND SERVICES */
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
-}
-
-.feature {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 27px 24px;
-}
-
-.feature-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--blush);
-  color: var(--rose);
-  font-size: 19px;
-  margin-bottom: 20px;
-}
-
-.feature h3 {
-  font: 21px Georgia,serif;
-  font-weight: normal;
-  margin-bottom: 9px;
-  color: #765257;
-}
-
-.feature p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: #998486;
-}
-
-#services .features {
-  grid-template-columns: repeat(2,1fr);
-  max-width: 850px;
-  margin: auto;
-}
-
-#services .feature {
-  padding: 32px;
-  box-shadow: 0 10px 35px rgba(99,71,74,.05);
-}
-
-#services .feature p {
-  min-height: 85px;
-  margin-bottom: 20px;
-}
-
-#services .primary {
-  margin-top: 5px;
-}
-
-/* TEMPLATES */
-
-.templates {
-  background: #f8f0ed;
-}
-
-.template-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
-}
-
-.template {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 10px 35px rgba(99,71,74,.06);
-}
-
-.template-preview {
-  height: 290px;
-  display: grid;
-  place-items: center;
-  padding: 22px;
-  background: linear-gradient(140deg,#f0dddc,#f9eee8);
-}
-
-.template:nth-child(2) .template-preview {
-  background: linear-gradient(140deg,#e8dfd7,#f6eee7);
-}
-
-.template:nth-child(3) .template-preview {
-  background: linear-gradient(140deg,#eadfe5,#f7eeee);
-}
-
-.mini-invite {
-  width: 180px;
-  height: 238px;
-  background: #fffaf6;
-  box-shadow: 0 12px 25px #9a777733;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 18px;
-  border: 5px solid white;
-  outline: 1px solid #d8b9b4;
-}
-
-.mini-invite em {
-  font: italic 11px Georgia,serif;
-  color: #ad8589;
-}
-
-.mini-invite b {
-  font: 25px Georgia,serif;
-  font-weight: normal;
-  color: #79565a;
-  margin: 13px 0;
-}
-
-.mini-invite small {
-  font: 9px Georgia,serif;
-  letter-spacing: 1px;
-  color: #a17c7c;
-}
-
-.template-info {
-  padding: 18px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.template-info strong {
-  font: 18px Georgia,serif;
-  font-weight: normal;
-}
-
-.template-info span {
-  font-size: 10px;
-  color: #a18486;
-}
-
-.center {
-  text-align: center;
-  margin-top: 34px;
-}
-
-/* STEPS */
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 28px;
-}
-
-.step {
-  text-align: center;
-  padding: 10px 15px;
-}
-
-.step-num {
-  font: 30px Georgia,serif;
-  color: #c18e94;
-  margin-bottom: 17px;
-}
-
-.step h3 {
-  font: 20px Georgia,serif;
-  font-weight: normal;
-  margin-bottom: 9px;
-}
-
-.step p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: #998486;
-}
-
-/* BANNER AND FOOTER */
-
-.banner {
-  background: #80565c;
-  color: white;
-  padding: 55px 20px;
-  text-align: center;
-}
-
-.banner h2 {
-  color: white;
-  margin: 13px 0;
-}
-
-.banner p {
-  font-size: 13px;
-  color: #f0dfe0;
-  margin-bottom: 24px;
-}
-
-.banner .primary {
-  background: white;
-  color: #80565c;
-}
-
-footer {
-  padding: 35px 0;
-  background: white;
-}
-
-.footer-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-footer p {
-  font-size: 11px;
-  color: #a18c8e;
-}
-
-/* MOBILE */
-
-@media(max-width:760px) {
-  .container {
-    width: min(100% - 30px,560px);
-  }
-
-  .nav {
-    height: 68px;
-  }
-
-  .navlinks {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    right: 0;
-    padding: 22px;
-    background: white;
-    flex-direction: column;
-    gap: 20px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .navlinks.mobile-open {
-    display: flex;
-  }
-
-  .menu {
-    display: block;
-  }
-
-  .hero {
-    padding: 43px 0 50px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  h1 {
-    font-size: 46px;
-    margin: 15px 0;
-  }
-
-  .hero-copy {
-    font-size: 14px;
-  }
-
-  .hero-art {
-    min-height: 405px;
-  }
-
-  .invite-card {
-    min-height: 360px;
-    width: 270px;
-  }
-
-  .couple {
-    font-size: 32px;
-  }
-
-  .float-note {
-    right: 2px;
-    bottom: 15px;
-  }
-
-  .stats-grid {
-    gap: 8px;
-  }
-
-  .stat strong {
-    font-size: 24px;
-  }
-
-  .stat span {
-    font-size: 9px;
-  }
-
-  section {
-    padding: 65px 0;
-  }
-
-  .features,
-  .template-grid,
-  .steps,
-  #services .features {
-    grid-template-columns: 1fr;
-  }
-
-  #services .feature p {
-    min-height: auto;
-  }
-
-  .template-preview {
-    height: 270px;
-  }
-
-  .section-head {
-    margin-bottom: 30px;
-  }
-}
+:root{--gold:#b29462;--gold-dark:#927344;--ink:#302b27;--muted:#82776c;--cream:#faf8f3;--ivory:#f3efe6;--white:#fffefa;--line:rgba(146,115,68,.20);--shadow:0 20px 60px rgba(54,43,30,.09);--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.container{width:min(1180px,calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(250,248,243,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-size:35px;letter-spacing:5px;font-weight:600;color:var(--ink)}
+.brand small{display:block;font:8px "DM Sans",sans-serif;letter-spacing:4px;text-align:center;color:var(--gold-dark);margin-top:1px}
+.navlinks{display:flex;gap:35px;font-size:12px;color:#62594e;letter-spacing:.5px}
+.navlinks a{transition:.3s}.navlinks a:hover{color:var(--gold-dark)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.language-switch{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:30px;background:var(--white)}
+.lang-btn{border:0;background:transparent;color:var(--gold-dark);padding:7px 10px;border-radius:20px;font-size:10px;font-weight:bold}
+.lang-btn.active{background:var(--ink);color:white}
+.login{border:1px solid var(--gold);border-radius:30px;padding:11px 22px;background:transparent;color:var(--ink);font-size:12px;transition:.3s}
+.login:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.menu{display:none;background:none;border:0;color:var(--ink);font-size:25px}
+.primary{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:white;padding:16px 27px;font-size:11px;letter-spacing:1px;transition:.35s;box-shadow:0 8px 25px rgba(48,43,39,.12)}
+.primary:hover{background:var(--gold-dark);border-color:var(--gold-dark);transform:translateY(-3px);box-shadow:0 12px 28px rgba(146,115,68,.2)}
+.text-link{font-size:11px;letter-spacing:1px;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:6px}
+.hero{padding:90px 0;background:radial-gradient(ellipse at 80% 20%,rgba(201,183,148,.20),transparent 40%),linear-gradient(115deg,#faf8f3,#f1ece2 65%,#e9dfcf)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-dark);font-weight:600}
+h1{font:normal clamp(52px,6vw,78px)/.99 var(--serif);color:var(--ink);margin:27px 0;letter-spacing:-1.5px}
+.hero-copy{max-width:480px;color:var(--muted);line-height:2;font-size:13px}
+.cta-row{display:flex;align-items:center;gap:25px;margin-top:35px;flex-wrap:wrap}
+.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:42px;color:#887d70;font-size:10px}
+.trust span:before{content:"✦";color:var(--gold);margin-right:7px}
+.hero-art{position:relative;min-height:540px;display:flex;align-items:center;justify-content:center}
+.art-back{position:absolute;width:75%;height:88%;border-radius:48% 48% 2px 2px;background:linear-gradient(145deg,#d9c9ac,#c5ae89);transform:rotate(5deg);opacity:.7}
+.invite-card{position:relative;width:340px;min-height:445px;background:#fffdf7;border:1px solid #d8c6a5;outline:7px solid rgba(255,255,255,.65);box-shadow:0 30px 80px rgba(57,44,27,.17);padding:38px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:floatCard 6s ease-in-out infinite}
+.invite-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(178,148,98,.35);pointer-events:none}
+.flower{font-size:43px;color:var(--gold)}
+.invite-kicker{font:10px var(--serif);letter-spacing:4px;color:var(--gold-dark);margin-top:22px}
+.couple{font:43px/1.05 var(--serif);color:var(--ink);margin:25px 0 15px}
+.invite-date{font:11px var(--serif);letter-spacing:3px;color:var(--gold-dark)}
+.invite-line{width:60px;height:1px;background:var(--gold);margin:23px auto}
+.invite-foot{font:10px var(--serif);color:#85755d;letter-spacing:2px}
+.float-note{position:absolute;right:-5px;bottom:35px;background:var(--white);padding:16px 22px;border:1px solid var(--line);box-shadow:var(--shadow);font:13px var(--serif);color:var(--gold-dark)}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.stats{background:#fffefa;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stat{border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat strong{display:block;font:36px var(--serif);color:var(--gold-dark);font-weight:500}
+.stat span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+section{padding:100px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 55px}
+.section-head .eyebrow{margin-bottom:17px}
+h2{font:normal clamp(36px,4.5vw,52px)/1.1 var(--serif);color:var(--ink);margin-bottom:16px}
+.section-head p{font-size:12px;line-height:2;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{position:relative;background:var(--white);border:1px solid var(--line);padding:34px 28px;transition:.4s}
+.feature:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(178,148,98,.5)}
+.feature-icon{width:48px;height:48px;border:1px solid rgba(178,148,98,.45);border-radius:50%;display:grid;place-items:center;background:#f6f1e7;color:var(--gold-dark);font-size:20px;margin-bottom:24px}
+.feature h3{font:25px var(--serif);font-weight:500;margin-bottom:13px;color:var(--ink)}
+.feature p{font-size:11px;line-height:2;color:var(--muted)}
+#services{background:#f4f0e8}
+#services .features{grid-template-columns:repeat(2,1fr);max-width:900px;margin:auto;gap:28px}
+#services .feature{padding:42px 38px;min-height:290px;box-shadow:0 12px 40px rgba(54,43,30,.04)}
+#services .feature:after{content:"KUTTOI";position:absolute;right:22px;top:20px;font:10px var(--serif);letter-spacing:3px;color:rgba(146,115,68,.35)}
+#services .feature p{min-height:75px;margin-bottom:24px}
+#services .primary{margin-top:5px}
+.templates{background:#f1ece3}
+.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.template{background:var(--white);overflow:hidden;border:1px solid var(--line);transition:.4s}
+.template:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.template-preview{height:330px;display:grid;place-items:center;padding:25px;background:linear-gradient(140deg,#e7d9c3,#f5eee2)}
+.template:nth-child(2) .template-preview{background:linear-gradient(140deg,#ded8cb,#f3eee5)}
+.template:nth-child(3) .template-preview{background:linear-gradient(140deg,#e6d8d1,#f5eae3)}
+.mini-invite{width:190px;height:255px;background:#fffdf8;box-shadow:0 18px 35px rgba(57,44,27,.17);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;border:1px solid #cdb98f;outline:5px solid rgba(255,255,255,.65)}
+.mini-invite em{font:italic 12px var(--serif);color:var(--gold-dark)}
+.mini-invite b{font:29px/1.05 var(--serif);font-weight:500;color:var(--ink);margin:16px 0}
+.mini-invite small{font:9px var(--serif);letter-spacing:2px;color:var(--gold-dark)}
+.template-info{padding:23px 22px;display:flex;justify-content:space-between;align-items:center}
+.template-info strong{font:22px var(--serif);font-weight:500}
+.template-info span{font-size:9px;color:var(--gold-dark);letter-spacing:.5px}
+.center{text-align:center;margin-top:40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.step{text-align:center;padding:25px 18px;border-top:1px solid var(--line)}
+.step-num{font:43px var(--serif);color:var(--gold);margin-bottom:20px}
+.step h3{font:24px var(--serif);font-weight:500;margin-bottom:13px}
+.step p{font-size:11px;line-height:2;color:var(--muted)}
+.banner{background:linear-gradient(rgba(42,37,31,.88),rgba(42,37,31,.91)),linear-gradient(135deg,#78664d,#29241e);color:white;padding:85px 20px;text-align:center}
+.banner h2{color:white;margin:18px 0}
+.banner p{font-size:12px;color:#ded4c4;margin-bottom:30px;line-height:2}
+.banner .primary{background:#c2a575;color:#28231d;border-color:#c2a575}
+.banner .primary:hover{background:white;border-color:white}
+footer{padding:45px 0;background:#fffefa;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:10px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.feature,.template,.step{animation:reveal .7s ease both}@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:760px){
+.container{width:min(100% - 30px,560px)}.nav{height:70px}.brand{font-size:29px}
+.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:24px;background:var(--cream);flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}
+.navlinks.mobile-open{display:flex}.menu{display:block}.login{padding:9px 13px;font-size:10px}
+.hero{padding:55px 0 45px}.hero-grid{grid-template-columns:1fr;gap:15px}h1{font-size:54px;margin:20px 0}.hero-copy{font-size:12px}
+.hero-art{min-height:420px}.invite-card{min-height:355px;width:270px}.couple{font-size:35px}
+.float-note{right:0;bottom:12px;padding:12px 15px}.stats{padding:25px 0}.stats-grid{gap:5px}
+.stat strong{font-size:25px}.stat span{font-size:8px;letter-spacing:0}
+section{padding:70px 0}.section-head{margin-bottom:35px}h2{font-size:37px}
+.features,.template-grid,.steps,#services .features{grid-template-columns:1fr}
+#services .feature{padding:30px 25px;min-height:auto}#services .feature p{min-height:auto}
+.template-preview{height:290px}.step{padding:25px 10px}.banner{padding:65px 20px}
+.footer-row{text-align:center;justify-content:center}
+}
+@media(max-width:380px){.nav-actions{gap:6px}.lang-btn{padding:7px}.login{padding:8px 10px}h1{font-size:47px}.trust{gap:12px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="container nav">
-
-    <a class="brand" href="#">
-      KUTTOI
-      <small>DIGITAL INVITATIONS</small>
-    </a>
-
-    <nav class="navlinks" id="navlinks">
-      <a href="#templates">Шаблондор</a>
-      <a href="#how">Кантип иштейт</a>
-      <a href="#prices">Баалар</a>
-    </nav>
-
-    <div class="nav-actions">
-      <div class="language-switch">
-        <button class="lang-btn active" id="lang-ky" onclick="setLanguage('ky')">КЫР</button>
-        <button class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">РУС</button>
-      </div>
-
-      <button class="login" type="button" onclick="showLogin()">Кирүү</button>
-
-      <button class="menu" type="button" aria-label="Меню"
-        onclick="document.getElementById('navlinks').classList.toggle('mobile-open')">
-        ☰
-      </button>
-    </div>
-
+ <div class="container nav">
+  <a class="brand" href="#">KUTTOI<small>DIGITAL INVITATIONS</small></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#templates" data-i18n="nav0">Шаблондор</a>
+   <a href="#how" data-i18n="nav1">Кантип иштейт</a>
+   <a href="#prices" data-i18n="nav2">Баалар</a>
+  </nav>
+  <div class="nav-actions">
+   <div class="language-switch">
+    <button class="lang-btn active" id="lang-ky" onclick="setLanguage('ky')">КЫР</button>
+    <button class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">РУС</button>
+   </div>
+   <button class="login" type="button" onclick="showLogin()" data-i18n="login">Кирүү</button>
+   <button class="menu" type="button" aria-label="Меню" onclick="document.getElementById('navlinks').classList.toggle('mobile-open')">☰</button>
   </div>
+ </div>
 </header>
-
 <main>
-
-  <!-- HERO -->
-
-  <section class="hero">
-    <div class="container hero-grid">
-
-      <div>
-        <div class="eyebrow">Сиздин өзгөчө күнүңүз үчүн</div>
-
-        <h1>
-          Ар бир той —<br>
-          өзгөчө тарых.
-        </h1>
-
-        <p class="hero-copy">
-          Кооз шаблонду тандаңыз, жакындарыңыздын ысымдарын
-          жана майрамдын маалыматын кошуңуз.
-          Даяр электрондук чакырууңузду бир шилтеме менен бөлүшүңүз.
-        </p>
-
-        <div class="cta-row">
-          <a class="primary" href="#services">Чакыруу түзүү →</a>
-          <a class="text-link" href="#templates">Шаблондорду көрүү</a>
-        </div>
-
-        <div class="trust">
-          <span>8+ уникалдуу шаблон</span>
-          <span>Телефонго ылайык</span>
-          <span>RSVP жана карта</span>
-        </div>
-      </div>
-
-      <div class="hero-art">
-        <div class="art-back"></div>
-
-        <div class="invite-card">
-          <div class="flower">❀</div>
-          <div class="invite-kicker">СИЗДИ ТОЙГО ЧАКЫРАБЫЗ</div>
-
-          <div class="couple">
-            Азамат<br>
-            <span style="font-size:23px;color:#b78b8d">&</span><br>
-            Аида
-          </div>
-
-          <div class="invite-date">12 · 10 · 2026</div>
-          <div class="invite-line"></div>
-          <div class="invite-foot">БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ</div>
-        </div>
-
-        <div class="float-note">♡ Сүйүү менен даярдалды</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-
-  <section id="services">
-    <div class="container">
-
-      <div class="section-head">
-        <div class="eyebrow">KUTTOI кызматтары</div>
-        <h2>Чакырууңузду кантип даярдайбыз?</h2>
-        <p>Өзүңүзгө ыңгайлуу жолду тандаңыз.</p>
-      </div>
-
-      <div class="features">
-
-        <article class="feature">
-          <div class="feature-icon">✦</div>
-          <h3>Өзүм жасайм</h3>
-          <p>
-            Даяр шаблондордун ичинен жакканын тандап,
-            ысымдарды, датаны жана башка маалыматтарды
-            өзүңүз киргизип чакыруу түзүңүз.
-          </p>
-          <a class="primary" href="#templates">Шаблондорду көрүү →</a>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">♡</div>
-          <h3>Мага жасап бериңиз</h3>
-          <p>
-            Чакырууңузду бизге даярдатыңыз.
-            Керектүү маалыматтарды жөнөтүңүз,
-            калганын KUTTOI командасы аткарат.
-          </p>
-          <a class="primary" href="#prices">Байланышуу →</a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS -->
-
-  <div class="stats">
-    <div class="container stats-grid">
-
-      <div class="stat">
-        <strong>8+</strong>
-        <span>Даяр шаблон</span>
-      </div>
-
-      <div class="stat">
-        <strong>5 мүнөт</strong>
-        <span>Чакыруу түзүүгө</span>
-      </div>
-
-      <div class="stat">
-        <strong>1 шилтеме</strong>
-        <span>Бардык маалымат бир жерде</span>
-      </div>
-
-    </div>
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow" data-i18n="heroEyebrow">Сиздин өзгөчө күнүңүз үчүн</div>
+   <h1 data-html="heroTitle">Ар бир той —<br>өзгөчө тарых.</h1>
+   <p class="hero-copy" data-i18n="heroCopy">Кооз шаблонду тандаңыз, жакындарыңыздын ысымдарын жана майрамдын маалыматын кошуңуз. Даяр электрондук чакырууңузду бир шилтеме менен бөлүшүңүз.</p>
+   <div class="cta-row">
+    <a class="primary" href="#services" data-i18n="create">Чакыруу түзүү →</a>
+    <a class="text-link" href="#templates" data-i18n="viewTemplates">Шаблондорду көрүү</a>
+   </div>
+   <div class="trust"><span data-i18n="trust0">8+ уникалдуу шаблон</span><span data-i18n="trust1">Телефонго ылайык</span><span data-i18n="trust2">RSVP жана карта</span></div>
   </div>
-
-  <!-- FEATURES -->
-
-  <section>
-    <div class="container">
-
-      <div class="section-head">
-        <div class="eyebrow">KUTTOI мүмкүнчүлүктөрү</div>
-        <h2>Чакыруу — бир шилтемеде</h2>
-        <p>
-          Конокторуңуз үчүн керектүү маалыматтардын баары
-          кооз жана ыңгайлуу баракта топтолот.
-        </p>
-      </div>
-
-      <div class="features">
-
-        <article class="feature">
-          <div class="feature-icon">♡</div>
-          <h3>Жеке чакыруу</h3>
-          <p>
-            Ысымдар, дата, убакыт жана майрамдын өзгөчө
-            маанайы — сиз каалагандай.
-          </p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">⌖</div>
-          <h3>Карта жана дарек</h3>
-          <p>
-            Өтүүчү жайдын дарегин кошуп, конокторго
-            жолду оңой табууга жардам бериңиз.
-          </p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">✓</div>
-          <h3>RSVP жооптору</h3>
-          <p>
-            Коноктор катыша аларын билдирип,
-            жоопторун бир жерден көрүүгө шарт түзүңүз.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- TEMPLATES -->
-
-  <section class="templates" id="templates">
-    <div class="container">
-
-      <div class="section-head">
-        <div class="eyebrow">Сизге арналган коллекция</div>
-        <h2>Чакыруу шаблондору</h2>
-        <p>
-          Ар бир стиль өзүнчө маанай тартуулайт.
-          Өзүңүзгө жаккан үлгүнү тандаңыз.
-        </p>
-      </div>
-
-      <div class="template-grid">
-
-        <article class="template">
-          <div class="template-preview">
-            <div class="mini-invite">
-              <em>Сизди тойго чакырабыз</em>
-              <b>Азамат<br>&<br>Аида</b>
-              <small>12 · 10 · 2026</small>
-            </div>
-          </div>
-          <div class="template-info">
-            <strong>Rose Classic</strong>
-            <span>Романтикалуу</span>
-          </div>
-        </article>
-
-        <article class="template">
-          <div class="template-preview">
-            <div class="mini-invite">
-              <em>Our special day</em>
-              <b>Марк<br>&<br>Раушан</b>
-              <small>18 · 08 · 2026</small>
-            </div>
-          </div>
-          <div class="template-info">
-            <strong>Soft Beige</strong>
-            <span>Минимализм</span>
-          </div>
-        </article>
-
-        <article class="template">
-          <div class="template-preview">
-            <div class="mini-invite">
-              <em>With love</em>
-              <b>Нурбек<br>&<br>Айжан</b>
-              <small>05 · 09 · 2026</small>
-            </div>
-          </div>
-          <div class="template-info">
-            <strong>Blush Garden</strong>
-            <span>Гүлдүү стиль</span>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="center">
-        <a class="primary" href="#login">Бардык шаблондорду көрүү →</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-
-  <section id="how">
-    <div class="container">
-
-      <div class="section-head">
-        <div class="eyebrow">Жөнөкөй жана ыңгайлуу</div>
-        <h2>Үч кадам менен даяр</h2>
-        <p>
-          Татаал программалардын кереги жок.
-          Баарын сайттын өзүндө жасайсыз.
-        </p>
-      </div>
-
-      <div class="steps">
-
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Шаблонду тандаңыз</h3>
-          <p>Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Маалыматты толтуруңуз</h3>
-          <p>Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.</p>
-        </div>
-
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Шилтемени бөлүшүңүз</h3>
-          <p>Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CALL TO ACTION -->
-
-  <section class="banner" id="prices">
-    <div class="container">
-
-      <div class="eyebrow" style="color:#f0dfe0">KUTTOI менен</div>
-
-      <h2>Өзгөчө күндү өзгөчө баштаңыз</h2>
-
-      <p>
-        Сиздин окуяңызга жарашкан чакырууну
-        бүгүн жаратыңыз.
-      </p>
-
-      <a class="primary" href="#services">Шаблон тандоо →</a>
-
-    </div>
-  </section>
-
+  <div class="hero-art">
+   <div class="art-back"></div>
+   <div class="invite-card">
+    <div class="flower">❀</div>
+    <div class="invite-kicker" data-i18n="inviteKicker">СИЗДИ ТОЙГО ЧАКЫРАБЫЗ</div>
+    <div class="couple">Азамат<br><span style="font-size:23px;color:#b29462">&</span><br>Аида</div>
+    <div class="invite-date">12 · 10 · 2026</div><div class="invite-line"></div>
+    <div class="invite-foot" data-i18n="inviteFoot">БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ</div>
+   </div>
+   <div class="float-note" data-i18n="floatNote">♡ Сүйүү менен даярдалды</div>
+  </div>
+ </div>
+</section>
+<section id="services">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow" data-i18n="serviceEyebrow">KUTTOI кызматтары</div><h2 data-i18n="serviceTitle">Чакырууңузду кантип даярдайбыз?</h2><p data-i18n="serviceDesc">Өзүңүзгө ыңгайлуу жолду тандаңыз.</p></div>
+  <div class="features">
+   <article class="feature"><div class="feature-icon">✧</div><h3 data-i18n="serviceName0">Өзүм жасайм</h3><p data-i18n="serviceText0">Даяр шаблондордун ичинен жакканын тандап, ысымдарды, датаны жана башка маалыматтарды өзүңүз киргизип чакыруу түзүңүз.</p><a class="primary" href="#templates" data-i18n="serviceButton0">Шаблондорду көрүү →</a></article>
+   <article class="feature"><div class="feature-icon">✉</div><h3 data-i18n="serviceName1">Мага жасап бериңиз</h3><p data-i18n="serviceText1">Чакырууңузду бизге даярдатыңыз. Керектүү маалыматтарды жөнөтүңүз, калганын KUTTOI командасы аткарат.</p><a class="primary" href="#prices" data-i18n="serviceButton1">Байланышуу →</a></article>
+  </div>
+ </div>
+</section>
+<div class="stats"><div class="container stats-grid">
+ <div class="stat"><strong>8+</strong><span data-i18n="stat0">Даяр шаблон</span></div>
+ <div class="stat"><strong data-i18n="statNumber1">5 мүнөт</strong><span data-i18n="stat1">Чакыруу түзүүгө</span></div>
+ <div class="stat"><strong data-i18n="statNumber2">1 шилтеме</strong><span data-i18n="stat2">Бардык маалымат бир жерде</span></div>
+</div></div>
+<section>
+ <div class="container">
+  <div class="section-head"><div class="eyebrow" data-i18n="featureEyebrow">KUTTOI мүмкүнчүлүктөрү</div><h2 data-i18n="featureTitle">Чакыруу — бир шилтемеде</h2><p data-i18n="featureDesc">Конокторуңуз үчүн керектүү маалыматтардын баары кооз жана ыңгайлуу баракта топтолот.</p></div>
+  <div class="features">
+   <article class="feature"><div class="feature-icon">♡</div><h3 data-i18n="featureName0">Жеке чакыруу</h3><p data-i18n="featureText0">Ысымдар, дата, убакыт жана майрамдын өзгөчө маанайы — сиз каалагандай.</p></article>
+   <article class="feature"><div class="feature-icon">⌖</div><h3 data-i18n="featureName1">Карта жана дарек</h3><p data-i18n="featureText1">Өтүүчү жайдын дарегин кошуп, конокторго жолду оңой табууга жардам бериңиз.</p></article>
+   <article class="feature"><div class="feature-icon">✓</div><h3 data-i18n="featureName2">RSVP жооптору</h3><p data-i18n="featureText2">Коноктор катыша аларын билдирип, жоопторун бир жерден көрүүгө шарт түзүңүз.</p></article>
+  </div>
+ </div>
+</section>
+<section class="templates" id="templates">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow" data-i18n="templateEyebrow">Сизге арналган коллекция</div><h2 data-i18n="templateTitle">Чакыруу шаблондору</h2><p data-i18n="templateDesc">Ар бир стиль өзүнчө маанай тартуулайт. Өзүңүзгө жаккан үлгүнү тандаңыз.</p></div>
+  <div class="template-grid">
+   <article class="template"><div class="template-preview"><div class="mini-invite"><em data-i18n="mini0">Сизди тойго чакырабыз</em><b>Азамат<br>&<br>Аида</b><small>12 · 10 · 2026</small></div></div><div class="template-info"><strong>Rose Classic</strong><span data-i18n="type0">Романтикалуу</span></div></article>
+   <article class="template"><div class="template-preview"><div class="mini-invite"><em data-i18n="mini1">Биздин өзгөчө күнүбүз</em><b>Марк<br>&<br>Раушан</b><small>18 · 08 · 2026</small></div></div><div class="template-info"><strong>Soft Beige</strong><span data-i18n="type1">Минимализм</span></div></article>
+   <article class="template"><div class="template-preview"><div class="mini-invite"><em data-i18n="mini2">Сүйүү менен</em><b>Нурбек<br>&<br>Айжан</b><small>05 · 09 · 2026</small></div></div><div class="template-info"><strong>Blush Garden</strong><span data-i18n="type2">Гүлдүү стиль</span></div></article>
+  </div>
+  <div class="center"><a class="primary" href="#login" data-i18n="allTemplates">Бардык шаблондорду көрүү →</a></div>
+ </div>
+</section>
+<section id="how">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow" data-i18n="howEyebrow">Жөнөкөй жана ыңгайлуу</div><h2 data-i18n="howTitle">Үч кадам менен даяр</h2><p data-i18n="howDesc">Татаал программалардын кереги жок. Баарын сайттын өзүндө жасайсыз.</p></div>
+  <div class="steps">
+   <div class="step"><div class="step-num">01</div><h3 data-i18n="step0">Шаблонду тандаңыз</h3><p data-i18n="stepText0">Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.</p></div>
+   <div class="step"><div class="step-num">02</div><h3 data-i18n="step1">Маалыматты толтуруңуз</h3><p data-i18n="stepText1">Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.</p></div>
+   <div class="step"><div class="step-num">03</div><h3 data-i18n="step2">Шилтемени бөлүшүңүз</h3><p data-i18n="stepText2">Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз.</p></div>
+  </div>
+ </div>
+</section>
+<section class="banner" id="prices">
+ <div class="container"><div class="eyebrow" style="color:#d8c39e" data-i18n="bannerEyebrow">KUTTOI менен</div><h2 data-i18n="bannerTitle">Өзгөчө күндү өзгөчө баштаңыз</h2><p data-i18n="bannerDesc">Сиздин окуяңызга жарашкан чакырууну бүгүн жаратыңыз.</p><a class="primary" href="#services" data-i18n="choose">Шаблон тандоо →</a></div>
+</section>
 </main>
-
-<!-- FOOTER -->
-
-<footer id="login">
-  <div class="container footer-row">
-
-    <div>
-      <div class="brand">KUTTOI</div>
-      <p>Куттуу күндөргө чакыруу.</p>
-    </div>
-
-    <p>© 2026 KUTTOI · Digital Invitations</p>
-    <p>Instagram · WhatsApp</p>
-
-  </div>
-</footer>
-
+<footer id="login"><div class="container footer-row">
+ <div><div class="brand">KUTTOI</div><p data-i18n="footerDesc">Куттуу күндөргө чакыруу.</p></div>
+ <p>© 2026 KUTTOI · Digital Invitations</p><p data-i18n="footerSocial">Instagram · WhatsApp</p>
+</div></footer>
 <script>
-const translations = {
-  ky: {
-    nav: ["Шаблондор", "Кантип иштейт", "Баалар"],
-    login: "Кирүү",
-
-    heroEyebrow: "Сиздин өзгөчө күнүңүз үчүн",
-    heroTitle: "Ар бир той —<br>өзгөчө тарых.",
-    heroCopy: "Кооз шаблонду тандаңыз, жакындарыңыздын ысымдарын жана майрамдын маалыматын кошуңуз. Даяр электрондук чакырууңузду бир шилтеме менен бөлүшүңүз.",
-    create: "Чакыруу түзүү →",
-    viewTemplates: "Шаблондорду көрүү",
-
-    trust: [
-      "8+ уникалдуу шаблон",
-      "Телефонго ылайык",
-      "RSVP жана карта"
-    ],
-
-    serviceEyebrow: "KUTTOI кызматтары",
-    serviceTitle: "Чакырууңузду кантип даярдайбыз?",
-    serviceDesc: "Өзүңүзгө ыңгайлуу жолду тандаңыз.",
-    serviceNames: ["Өзүм жасайм", "Мага жасап бериңиз"],
-    serviceTexts: [
-      "Даяр шаблондордун ичинен жакканын тандап, ысымдарды, датаны жана башка маалыматтарды өзүңүз киргизип чакыруу түзүңүз.",
-      "Чакырууңузду бизге даярдатыңыз. Керектүү маалыматтарды жөнөтүңүз, калганын KUTTOI командасы аткарат."
-    ],
-    serviceButtons: ["Шаблондорду көрүү →", "Байланышуу →"],
-
-    statsNumbers: ["8+", "5 мүнөт", "1 шилтеме"],
-    statsLabels: [
-      "Даяр шаблон",
-      "Чакыруу түзүүгө",
-      "Бардык маалымат бир жерде"
-    ],
-
-    featureEyebrow: "KUTTOI мүмкүнчүлүктөрү",
-    featureTitle: "Чакыруу — бир шилтемеде",
-    featureDesc: "Конокторуңуз үчүн керектүү маалыматтардын баары кооз жана ыңгайлуу баракта топтолот.",
-
-    featureNames: [
-      "Жеке чакыруу",
-      "Карта жана дарек",
-      "RSVP жооптору"
-    ],
-
-    featureTexts: [
-      "Ысымдар, дата, убакыт жана майрамдын өзгөчө маанайы — сиз каалагандай.",
-      "Өтүүчү жайдын дарегин кошуп, конокторго жолду оңой табууга жардам бериңиз.",
-      "Коноктор катыша аларын билдирип, жоопторун бир жерден көрүүгө шарт түзүңүз."
-    ],
-
-    templateEyebrow: "Сизге арналган коллекция",
-    templateTitle: "Чакыруу шаблондору",
-    templateDesc: "Ар бир стиль өзүнчө маанай тартуулайт. Өзүңүзгө жаккан үлгүнү тандаңыз.",
-    templateTypes: ["Романтикалуу", "Минимализм", "Гүлдүү стиль"],
-    allTemplates: "Бардык шаблондорду көрүү →",
-
-    howEyebrow: "Жөнөкөй жана ыңгайлуу",
-    howTitle: "Үч кадам менен даяр",
-    howDesc: "Татаал программалардын кереги жок. Баарын сайттын өзүндө жасайсыз.",
-
-    steps: [
-      "Шаблонду тандаңыз",
-      "Маалыматты толтуруңуз",
-      "Шилтемени бөлүшүңүз"
-    ],
-
-    stepTexts: [
-      "Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.",
-      "Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.",
-      "Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз."
-    ],
-
-    bannerEyebrow: "KUTTOI менен",
-    bannerTitle: "Өзгөчө күндү өзгөчө баштаңыз",
-    bannerDesc: "Сиздин окуяңызга жарашкан чакырууну бүгүн жаратыңыз.",
-    choose: "Шаблон тандоо →",
-
-    footerDesc: "Куттуу күндөргө чакыруу.",
-    footerSocial: "Instagram · WhatsApp",
-
-    inviteKicker: "СИЗДИ ТОЙГО ЧАКЫРАБЫЗ",
-    inviteFoot: "БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ",
-    floatNote: "♡ Сүйүү менен даярдалды",
-
-    miniInvites: [
-      "Сизди тойго чакырабыз",
-      "Биздин өзгөчө күнүбүз",
-      "Сүйүү менен"
-    ],
-
-    loginAlert: "KUTTOI аккаунтуна кирүү системасы кийинки этапта кошулат."
-  },
-
-  ru: {
-    nav: ["Шаблоны", "Как это работает", "Цены"],
-    login: "Войти",
-
-    heroEyebrow: "Для вашего особенного дня",
-    heroTitle: "Каждая свадьба —<br>особенная история.",
-    heroCopy: "Выберите красивый шаблон, добавьте имена близких и информацию о празднике. Поделитесь готовым электронным приглашением по одной ссылке.",
-    create: "Создать приглашение →",
-    viewTemplates: "Смотреть шаблоны",
-
-    trust: [
-      "8+ уникальных шаблонов",
-      "Для телефона",
-      "RSVP и карта"
-    ],
-
-    serviceEyebrow: "Услуги KUTTOI",
-    serviceTitle: "Как подготовить приглашение?",
-    serviceDesc: "Выберите удобный для вас способ.",
-    serviceNames: ["Создам самостоятельно", "Закажите у нас"],
-    serviceTexts: [
-      "Выберите понравившийся шаблон, самостоятельно добавьте имена, дату и другую информацию, чтобы создать приглашение.",
-      "Поручите создание приглашения нам. Отправьте необходимую информацию, а команда KUTTOI подготовит его для вас."
-    ],
-    serviceButtons: ["Смотреть шаблоны →", "Связаться →"],
-
-    statsNumbers: ["8+", "5 минут", "1 ссылка"],
-    statsLabels: [
-      "Готовые шаблоны",
-      "На создание приглашения",
-      "Вся информация в одном месте"
-    ],
-
-    featureEyebrow: "Возможности KUTTOI",
-    featureTitle: "Приглашение — в одной ссылке",
-    featureDesc: "Вся необходимая информация для ваших гостей собрана на одной красивой и удобной странице.",
-
-    featureNames: [
-      "Персональное приглашение",
-      "Карта и адрес",
-      "Ответы RSVP"
-    ],
-
-    featureTexts: [
-      "Имена, дата, время и особая атмосфера праздника — так, как хотите именно вы.",
-      "Добавьте адрес мероприятия, чтобы гостям было легко найти дорогу.",
-      "Гости смогут сообщить о своём участии, а вы увидите все ответы в одном месте."
-    ],
-
-    templateEyebrow: "Коллекция для вас",
-    templateTitle: "Шаблоны приглашений",
-    templateDesc: "Каждый стиль создаёт особое настроение. Выберите понравившийся вариант.",
-    templateTypes: ["Романтический", "Минимализм", "Цветочный стиль"],
-    allTemplates: "Посмотреть все шаблоны →",
-
-    howEyebrow: "Просто и удобно",
-    howTitle: "Готово за три шага",
-    howDesc: "Не нужны сложные программы. Всё можно сделать прямо на сайте.",
-
-    steps: [
-      "Выберите шаблон",
-      "Заполните информацию",
-      "Поделитесь ссылкой"
-    ],
-
-    stepTexts: [
-      "Выберите понравившийся дизайн приглашения из каталога.",
-      "Добавьте имена, дату, адрес и фотографии.",
-      "Отправьте готовое приглашение близким через WhatsApp."
-    ],
-
-    bannerEyebrow: "Вместе с KUTTOI",
-    bannerTitle: "Начните особенный день красиво",
-    bannerDesc: "Создайте приглашение, которое подходит именно вашей истории.",
-    choose: "Выбрать шаблон →",
-
-    footerDesc: "Приглашения для счастливых дней.",
-    footerSocial: "Instagram · WhatsApp",
-
-    inviteKicker: "ПРИГЛАШАЕМ ВАС НА СВАДЬБУ",
-    inviteFoot: "НАШ САМЫЙ СЧАСТЛИВЫЙ ДЕНЬ",
-    floatNote: "♡ Создано с любовью",
-
-    miniInvites: [
-      "Приглашаем на свадьбу",
-      "Наш особенный день",
-      "С любовью"
-    ],
-
-    loginAlert: "Система входа в аккаунт KUTTOI будет добавлена на следующем этапе."
-  }
+const translations={
+ky:{
+nav0:"Шаблондор",nav1:"Кантип иштейт",nav2:"Баалар",login:"Кирүү",
+heroEyebrow:"Сиздин өзгөчө күнүңүз үчүн",heroTitle:"Ар бир той —<br>өзгөчө тарых.",
+heroCopy:"Кооз шаблонду тандаңыз, жакындарыңыздын ысымдарын жана майрамдын маалыматын кошуңуз. Даяр электрондук чакырууңузду бир шилтеме менен бөлүшүңүз.",
+create:"Чакыруу түзүү →",viewTemplates:"Шаблондорду көрүү",
+trust0:"8+ уникалдуу шаблон",trust1:"Телефонго ылайык",trust2:"RSVP жана карта",
+serviceEyebrow:"KUTTOI кызматтары",serviceTitle:"Чакырууңузду кантип даярдайбыз?",serviceDesc:"Өзүңүзгө ыңгайлуу жолду тандаңыз.",
+serviceName0:"Өзүм жасайм",serviceName1:"Мага жасап бериңиз",
+serviceText0:"Даяр шаблондордун ичинен жакканын тандап, ысымдарды, датаны жана башка маалыматтарды өзүңүз киргизип чакыруу түзүңүз.",
+serviceText1:"Чакырууңузду бизге даярдатыңыз. Керектүү маалыматтарды жөнөтүңүз, калганын KUTTOI командасы аткарат.",
+serviceButton0:"Шаблондорду көрүү →",serviceButton1:"Байланышуу →",
+stat0:"Даяр шаблон",statNumber1:"5 мүнөт",stat1:"Чакыруу түзүүгө",statNumber2:"1 шилтеме",stat2:"Бардык маалымат бир жерде",
+featureEyebrow:"KUTTOI мүмкүнчүлүктөрү",featureTitle:"Чакыруу — бир шилтемеде",featureDesc:"Конокторуңуз үчүн керектүү маалыматтардын баары кооз жана ыңгайлуу баракта топтолот.",
+featureName0:"Жеке чакыруу",featureName1:"Карта жана дарек",featureName2:"RSVP жооптору",
+featureText0:"Ысымдар, дата, убакыт жана майрамдын өзгөчө маанайы — сиз каалагандай.",
+featureText1:"Өтүүчү жайдын дарегин кошуп, конокторго жолду оңой табууга жардам бериңиз.",
+featureText2:"Коноктор катыша аларын билдирип, жоопторун бир жерден көрүүгө шарт түзүңүз.",
+templateEyebrow:"Сизге арналган коллекция",templateTitle:"Чакыруу шаблондору",templateDesc:"Ар бир стиль өзүнчө маанай тартуулайт. Өзүңүзгө жаккан үлгүнү тандаңыз.",
+type0:"Романтикалуу",type1:"Минимализм",type2:"Гүлдүү стиль",allTemplates:"Бардык шаблондорду көрүү →",
+howEyebrow:"Жөнөкөй жана ыңгайлуу",howTitle:"Үч кадам менен даяр",howDesc:"Татаал программалардын кереги жок. Баарын сайттын өзүндө жасайсыз.",
+step0:"Шаблонду тандаңыз",step1:"Маалыматты толтуруңуз",step2:"Шилтемени бөлүшүңүз",
+stepText0:"Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.",stepText1:"Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.",stepText2:"Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз.",
+bannerEyebrow:"KUTTOI менен",bannerTitle:"Өзгөчө күндү өзгөчө баштаңыз",bannerDesc:"Сиздин окуяңызга жарашкан чакырууну бүгүн жаратыңыз.",choose:"Шаблон тандоо →",
+footerDesc:"Куттуу күндөргө чакыруу.",footerSocial:"Instagram · WhatsApp",
+inviteKicker:"СИЗДИ ТОЙГО ЧАКЫРАБЫЗ",inviteFoot:"БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ",floatNote:"♡ Сүйүү менен даярдалды",
+mini0:"Сизди тойго чакырабыз",mini1:"Биздин өзгөчө күнүбүз",mini2:"Сүйүү менен",
+loginAlert:"KUTTOI аккаунтуна кирүү системасы кийинки этапта кошулат."
+},
+ru:{
+nav0:"Шаблоны",nav1:"Как это работает",nav2:"Цены",login:"Войти",
+heroEyebrow:"Для вашего особенного дня",heroTitle:"Каждая свадьба —<br>особенная история.",
+heroCopy:"Выберите красивый шаблон, добавьте имена близких и информацию о празднике. Поделитесь готовым электронным приглашением по одной ссылке.",
+create:"Создать приглашение →",viewTemplates:"Смотреть шаблоны",
+trust0:"8+ уникальных шаблонов",trust1:"Для телефона",trust2:"RSVP и карта",
+serviceEyebrow:"Услуги KUTTOI",serviceTitle:"Как подготовить приглашение?",serviceDesc:"Выберите удобный для вас способ.",
+serviceName0:"Создам самостоятельно",serviceName1:"Закажите у нас",
+serviceText0:"Выберите понравившийся шаблон, самостоятельно добавьте имена, дату и другую информацию, чтобы создать приглашение.",
+serviceText1:"Поручите создание приглашения нам. Отправьте необходимую информацию, а команда KUTTOI подготовит его для вас.",
+serviceButton0:"Смотреть шаблоны →",serviceButton1:"Связаться →",
+stat0:"Готовые шаблоны",statNumber1:"5 минут",stat1:"На создание приглашения",statNumber2:"1 ссылка",stat2:"Вся информация в одном месте",
+featureEyebrow:"Возможности KUTTOI",featureTitle:"Приглашение — в одной ссылке",featureDesc:"Вся необходимая информация для ваших гостей собрана на одной красивой и удобной странице.",
+featureName0:"Персональное приглашение",featureName1:"Карта и адрес",featureName2:"Ответы RSVP",
+featureText0:"Имена, дата, время и особая атмосфера праздника — так, как хотите именно вы.",
+featureText1:"Добавьте адрес мероприятия, чтобы гостям было легко найти дорогу.",
+featureText2:"Гости смогут сообщить о своём участии, а вы увидите все ответы в одном месте.",
+templateEyebrow:"Коллекция для вас",templateTitle:"Шаблоны приглашений",templateDesc:"Каждый стиль создаёт особое настроение. Выберите понравившийся вариант.",
+type0:"Романтический",type1:"Минимализм",type2:"Цветочный стиль",allTemplates:"Посмотреть все шаблоны →",
+howEyebrow:"Просто и удобно",howTitle:"Готово за три шага",howDesc:"Не нужны сложные программы. Всё можно сделать прямо на сайте.",
+step0:"Выберите шаблон",step1:"Заполните информацию",step2:"Поделитесь ссылкой",
+stepText0:"Выберите понравившийся дизайн приглашения из каталога.",stepText1:"Добавьте имена, дату, адрес и фотографии.",stepText2:"Отправьте готовое приглашение близким через WhatsApp.",
+bannerEyebrow:"Вместе с KUTTOI",bannerTitle:"Начните особенный день красиво",bannerDesc:"Создайте приглашение, которое подходит именно вашей истории.",choose:"Выбрать шаблон →",
+footerDesc:"Приглашения для счастливых дней.",footerSocial:"Instagram · WhatsApp",
+inviteKicker:"ПРИГЛАШАЕМ ВАС НА СВАДЬБУ",inviteFoot:"НАШ САМЫЙ СЧАСТЛИВЫЙ ДЕНЬ",floatNote:"♡ Создано с любовью",
+mini0:"Приглашаем на свадьбу",mini1:"Наш особенный день",mini2:"С любовью",
+loginAlert:"Система входа в аккаунт KUTTOI будет добавлена на следующем этапе."
+}
 };
-
-function setLanguage(lang) {
-  const t = translations[lang];
-  if (!t) return;
-
-  document.documentElement.lang = lang;
-
-  function setAll(selector, values) {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      if (values[i] !== undefined) {
-        el.textContent = values[i];
-      }
-    });
-  }
-
-  // Header
-  setAll(".navlinks a", t.nav);
-  document.querySelector(".login").textContent = t.login;
-
-  // Hero
-  document.querySelector(".hero .eyebrow").textContent = t.heroEyebrow;
-  document.querySelector(".hero h1").innerHTML = t.heroTitle;
-  document.querySelector(".hero-copy").textContent = t.heroCopy;
-
-  const cta = document.querySelectorAll(".hero .cta-row a");
-  cta[0].textContent = t.create;
-  cta[1].textContent = t.viewTemplates;
-
-  setAll(".trust span", t.trust);
-
-  // Services
-  const serviceHead = document.querySelector("#services .section-head");
-  serviceHead.querySelector(".eyebrow").textContent = t.serviceEyebrow;
-  serviceHead.querySelector("h2").textContent = t.serviceTitle;
-  serviceHead.querySelector("p").textContent = t.serviceDesc;
-
-  setAll("#services .feature h3", t.serviceNames);
-  setAll("#services .feature p", t.serviceTexts);
-  setAll("#services .feature .primary", t.serviceButtons);
-
-  // Stats
-  setAll(".stat strong", t.statsNumbers);
-  setAll(".stat span", t.statsLabels);
-
-  // Features
-  setAll(".feature h3", t.featureNames.concat(t.serviceNames));
-  setAll(".feature p", t.featureTexts.concat(t.serviceTexts));
-
-  // Section headings
-  const featureHead = document.querySelectorAll("main > section .section-head");
-
-  featureHead[1].querySelector(".eyebrow").textContent = t.featureEyebrow;
-  featureHead[1].querySelector("h2").textContent = t.featureTitle;
-  featureHead[1].querySelector("p").textContent = t.featureDesc;
-
-  featureHead[2].querySelector(".eyebrow").textContent = t.templateEyebrow;
-  featureHead[2].querySelector("h2").textContent = t.templateTitle;
-  featureHead[2].querySelector("p").textContent = t.templateDesc;
-
-  featureHead[3].querySelector(".eyebrow").textContent = t.howEyebrow;
-  featureHead[3].querySelector("h2").textContent = t.howTitle;
-  featureHead[3].querySelector("p").textContent = t.howDesc;
-
-  // Templates
-  setAll(".template-info span", t.templateTypes);
-  setAll(".mini-invite em", t.miniInvites);
-  document.querySelector(".center .primary").textContent = t.allTemplates;
-
-  // How it works
-  setAll(".step h3", t.steps);
-  setAll(".step p", t.stepTexts);
-
-  // Banner
-  document.querySelector(".banner .eyebrow").textContent = t.bannerEyebrow;
-  document.querySelector(".banner h2").textContent = t.bannerTitle;
-  document.querySelector(".banner p").textContent = t.bannerDesc;
-  document.querySelector(".banner .primary").textContent = t.choose;
-
-  // Invitation preview
-  document.querySelector(".invite-kicker").textContent = t.inviteKicker;
-  document.querySelector(".invite-foot").textContent = t.inviteFoot;
-  document.querySelector(".float-note").textContent = t.floatNote;
-
-  // Footer
-  document.querySelector("footer .footer-row > div p").textContent = t.footerDesc;
-  document.querySelector("footer .footer-row > p:last-child").textContent = t.footerSocial;
-
-  // Language buttons
-  document.getElementById("lang-ky").classList.toggle("active", lang === "ky");
-  document.getElementById("lang-ru").classList.toggle("active", lang === "ru");
-
-  // Save selected language
-  localStorage.setItem("kuttoi-language", lang);
-  window.kuttoiLanguage = lang;
+function setLanguage(lang){
+ const t=translations[lang];if(!t)return;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t[key]!==undefined)el.textContent=t[key]});
+ document.querySelectorAll("[data-html]").forEach(el=>{const key=el.dataset.html;if(t[key]!==undefined)el.innerHTML=t[key]});
+ document.getElementById("lang-ky").classList.toggle("active",lang==="ky");
+ document.getElementById("lang-ru").classList.toggle("active",lang==="ru");
+ try{localStorage.setItem("kuttoi-language",lang)}catch(e){}
+ window.kuttoiLanguage=lang;
 }
-
-function showLogin() {
-  const lang = window.kuttoiLanguage || "ky";
-  alert(translations[lang].loginAlert);
-}
-
-// Load saved language
-document.addEventListener("DOMContentLoaded", function() {
-  const savedLanguage = localStorage.getItem("kuttoi-language") || "ky";
-  setLanguage(savedLanguage);
+function showLogin(){const lang=window.kuttoiLanguage||"ky";alert(translations[lang].loginAlert)}
+document.addEventListener("DOMContentLoaded",()=>{
+ let saved="ky";try{saved=localStorage.getItem("kuttoi-language")||"ky"}catch(e){}
+ setLanguage(saved);
+ document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("mobile-open")));
 });
 </script>
-
 </body>
 </html>
