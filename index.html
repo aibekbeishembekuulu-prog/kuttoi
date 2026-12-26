@@ -669,14 +669,20 @@ footer p {
     </nav>
 
     <div class="nav-actions">
-      <button class="login" type="button" onclick="showLogin()">
-        Кирүү
-      </button>
-      <button class="menu" type="button" aria-label="Меню"
-        onclick="document.getElementById('navlinks').classList.toggle('mobile-open')">
-        ☰
-      </button>
-    </div>
+  <div class="language-switch">
+    <button class="lang-btn active" id="lang-ky" onclick="setLanguage('ky')">КЫР</button>
+    <button class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">РУС</button>
+  </div>
+
+  <button class="login" type="button" onclick="showLogin()" data-i18n="login">
+    Кирүү
+  </button>
+
+  <button class="menu" type="button" aria-label="Меню"
+    onclick="document.getElementById('navlinks').classList.toggle('mobile-open')">
+    ☰
+  </button>
+</div>
 
   </div>
 </header>
