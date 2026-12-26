@@ -103,7 +103,31 @@ header {
   align-items: center;
   gap: 12px;
 }
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: white;
+}
 
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--rose-dark);
+  padding: 7px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: var(--rose);
+  color: white;
+}
 .login {
   border: 1px solid var(--line);
   border-radius: 30px;
@@ -990,13 +1014,172 @@ footer p {
 </footer>
 
 <script>
-function showLogin() {
-  alert(
-    "KUTTOI аккаунтуна кирүү системасы кийинки этапта кошулат."
-  );
-}
-</script>
+const translations = {
+  ky: {
+    nav: ["Шаблондор", "Кантип иштейт", "Баалар"],
+    login: "Кирүү",
+    heroEyebrow: "Сиздин өзгөчө күнүңүз үчүн",
+    heroTitle: "Ар бир той —<br>өзгөчө тарых.",
+    heroCopy: "Кооз шаблонду тандаңыз, жакындарыңыздын ысымдарын жана майрамдын маалыматын кошуңуз. Даяр электрондук чакырууңузду бир шилтеме менен бөлүшүңүз.",
+    create: "Чакыруу түзүү →",
+    viewTemplates: "Шаблондорду көрүү",
+    trust: ["8+ уникалдуу шаблон", "Телефонго ылайык", "RSVP жана карта"],
+    stats: ["Даяр шаблон", "Чакыруу түзүүгө", "Бардык маалымат бир жерде"],
+    featureEyebrow: "KUTTOI мүмкүнчүлүктөрү",
+    featureTitle: "Чакыруу — бир шилтемеде",
+    featureDesc: "Конокторуңуз үчүн керектүү маалыматтардын баары кооз жана ыңгайлуу баракта топтолот.",
+    featureNames: ["Жеке чакыруу", "Карта жана дарек", "RSVP жооптору"],
+    featureTexts: [
+      "Ысымдар, дата, убакыт жана майрамдын өзгөчө маанайы — сиз каалагандай.",
+      "Өтүүчү жайдын дарегин кошуп, конокторго жолду оңой табууга жардам бериңиз.",
+      "Коноктор катыша аларын билдирип, жоопторун бир жерден көрүүгө шарт түзүңүз."
+    ],
+    templateEyebrow: "Сизге арналган коллекция",
+    templateTitle: "Чакыруу шаблондору",
+    templateDesc: "Ар бир стиль өзүнчө маанай тартуулайт. Өзүңүзгө жаккан үлгүнү тандаңыз.",
+    templateTypes: ["Романтикалуу", "Минимализм", "Гүлдүү стиль"],
+    allTemplates: "Бардык шаблондорду көрүү →",
+    howEyebrow: "Жөнөкөй жана ыңгайлуу",
+    howTitle: "Үч кадам менен даяр",
+    howDesc: "Татаал программалардын кереги жок. Баарын сайттын өзүндө жасайсыз.",
+    steps: ["Шаблонду тандаңыз", "Маалыматты толтуруңуз", "Шилтемени бөлүшүңүз"],
+    stepTexts: [
+      "Каталогдон өзүңүзгө жаккан чакыруу дизайнын тандаңыз.",
+      "Ысымдарды, датаны, даректи жана сүрөттөрдү кошуңуз.",
+      "Даяр чакырууңузду WhatsApp аркылуу жакындарыңызга жөнөтүңүз."
+    ],
+    bannerEyebrow: "KUTTOI менен",
+    bannerTitle: "Өзгөчө күндү өзгөчө баштаңыз",
+    bannerDesc: "Сиздин окуяңызга жарашкан чакырууну бүгүн жаратыңыз.",
+    choose: "Шаблон тандоо →",
+    footerDesc: "Куттуу күндөргө чакыруу.",
+    footerSocial: "Instagram · WhatsApp",
+    inviteKicker: "СИЗДИ ТОЙГО ЧАКЫРАБЫЗ",
+    inviteFoot: "БИЗДИН ЭҢ БАКТЫЛУУ КҮНҮБҮЗ",
+    floatNote: "♡ Сүйүү менен даярдалды",
+    miniInvites: ["Сизди тойго чакырабыз", "Биздин өзгөчө күнүбүз", "Сүйүү менен"],
+    loginAlert: "KUTTOI аккаунтуна кирүү системасы кийинки этапта кошулат."
+  },
 
+  ru: {
+    nav: ["Шаблоны", "Как это работает", "Цены"],
+    login: "Войти",
+    heroEyebrow: "Для вашего особенного дня",
+    heroTitle: "Каждая свадьба —<br>особенная история.",
+    heroCopy: "Выберите красивый шаблон, добавьте имена близких и информацию о празднике. Поделитесь готовым электронным приглашением по одной ссылке.",
+    create: "Создать приглашение →",
+    viewTemplates: "Смотреть шаблоны",
+    trust: ["8+ уникальных шаблонов", "Для телефона", "RSVP и карта"],
+    stats: ["Готовые шаблоны", "На создание приглашения", "Вся информация в одном месте"],
+    featureEyebrow: "Возможности KUTTOI",
+    featureTitle: "Приглашение — в одной ссылке",
+    featureDesc: "Вся необходимая информация для ваших гостей собрана на одной красивой и удобной странице.",
+    featureNames: ["Персональное приглашение", "Карта и адрес", "Ответы RSVP"],
+    featureTexts: [
+      "Имена, дата, время и особая атмосфера праздника — так, как хотите именно вы.",
+      "Добавьте адрес мероприятия, чтобы гостям было легко найти дорогу.",
+      "Гости смогут сообщить о своём участии, а вы увидите все ответы в одном месте."
+    ],
+    templateEyebrow: "Коллекция для вас",
+    templateTitle: "Шаблоны приглашений",
+    templateDesc: "Каждый стиль создаёт особое настроение. Выберите понравившийся вариант.",
+    templateTypes: ["Романтический", "Минимализм", "Цветочный стиль"],
+    allTemplates: "Посмотреть все шаблоны →",
+    howEyebrow: "Просто и удобно",
+    howTitle: "Готово за три шага",
+    howDesc: "Не нужны сложные программы. Всё можно сделать прямо на сайте.",
+    steps: ["Выберите шаблон", "Заполните информацию", "Поделитесь ссылкой"],
+    stepTexts: [
+      "Выберите понравившийся дизайн приглашения из каталога.",
+      "Добавьте имена, дату, адрес и фотографии.",
+      "Отправьте готовое приглашение близким через WhatsApp."
+    ],
+    bannerEyebrow: "Вместе с KUTTOI",
+    bannerTitle: "Начните особенный день красиво",
+    bannerDesc: "Создайте приглашение, которое подходит именно вашей истории.",
+    choose: "Выбрать шаблон →",
+    footerDesc: "Приглашения для счастливых дней.",
+    footerSocial: "Instagram · WhatsApp",
+    inviteKicker: "ПРИГЛАШАЕМ ВАС НА СВАДЬБУ",
+    inviteFoot: "НАШ САМЫЙ СЧАСТЛИВЫЙ ДЕНЬ",
+    floatNote: "♡ Создано с любовью",
+    miniInvites: ["Приглашаем на свадьбу", "Наш особенный день", "С любовью"],
+    loginAlert: "Система входа в аккаунт KUTTOI будет добавлена на следующем этапе."
+  }
+};
+
+function setLanguage(lang) {
+  const t = translations[lang];
+  if (!t) return;
+
+  document.documentElement.lang = lang;
+
+  function setAll(selector, values) {
+    document.querySelectorAll(selector).forEach((el, i) => {
+      if (values[i] !== undefined) el.textContent = values[i];
+    });
+  }
+
+  setAll(".navlinks a", t.nav);
+  setAll(".trust span", t.trust);
+  setAll(".stat span", t.stats);
+  setAll(".feature h3", t.featureNames);
+  setAll(".feature p", t.featureTexts);
+  setAll(".template-info span", t.templateTypes);
+  setAll(".step h3", t.steps);
+  setAll(".step p", t.stepTexts);
+  setAll(".section-head .eyebrow", [
+    t.featureEyebrow, t.templateEyebrow, t.howEyebrow
+  ]);
+  setAll(".section-head h2", [
+    t.featureTitle, t.templateTitle, t.howTitle
+  ]);
+  setAll(".section-head p", [
+    t.featureDesc, t.templateDesc, t.howDesc
+  ]);
+  setAll(".mini-invite em", t.miniInvites);
+
+  document.querySelector(".hero .eyebrow").textContent = t.heroEyebrow;
+  document.querySelector(".hero h1").innerHTML = t.heroTitle;
+  document.querySelector(".hero-copy").textContent = t.heroCopy;
+
+  const cta = document.querySelectorAll(".cta-row a");
+  cta[0].textContent = t.create;
+  cta[1].textContent = t.viewTemplates;
+
+  document.querySelector(".login").textContent = t.login;
+  document.querySelector(".center .primary").textContent = t.allTemplates;
+
+  document.querySelector(".banner .eyebrow").textContent = t.bannerEyebrow;
+  document.querySelector(".banner h2").textContent = t.bannerTitle;
+  document.querySelector(".banner p").textContent = t.bannerDesc;
+  document.querySelector(".banner .primary").textContent = t.choose;
+
+  document.querySelector("footer .footer-row > div p").textContent = t.footerDesc;
+  document.querySelector("footer .footer-row > p:last-child").textContent = t.footerSocial;
+
+  document.querySelector(".invite-kicker").textContent = t.inviteKicker;
+  document.querySelector(".invite-foot").textContent = t.inviteFoot;
+  document.querySelector(".float-note").textContent = t.floatNote;
+
+  document.getElementById("lang-ky").classList.toggle("active", lang === "ky");
+  document.getElementById("lang-ru").classList.toggle("active", lang === "ru");
+
+  localStorage.setItem("kuttoi-language", lang);
+
+  window.kuttoiLanguage = lang;
+}
+
+function showLogin() {
+  const lang = window.kuttoiLanguage || "ky";
+  alert(translations[lang].loginAlert);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  const savedLanguage = localStorage.getItem("kuttoi-language") || "ky";
+  setLanguage(savedLanguage);
+});
+</script>
 </body>
 </html>
 
